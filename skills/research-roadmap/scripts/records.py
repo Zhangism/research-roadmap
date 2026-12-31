@@ -25,7 +25,7 @@ FIELDS = {
                 "headline": (bool, False), "about": (str, False), "retired": (bool, False)},
     "versions": {"id": (str, True), "from": ([str], False), "adds": ([str], False), "removes": ([str], False),
                  "status": (str, False), "run": (str, False), "date": (date, False), "rejudged": (date, False), "provisional": (str, False), "idea": (str, False),
-                 "criterion": (str, False), "finding": (str, False), "note": (str, False), "commit": (str, False),
+                 "criterion": (str, False), "finding": (str, False), "accepted": (str, False), "note": (str, False), "commit": (str, False),
                  "media": ("media", False)},
     "references": {"id": (str, True), "label": (str, True), "run": (str, False), "about": (str, False)},
     "comparisons": {"label": (str, True), "with": (str, True), "without": (str, True), "about": (str, False)},
@@ -307,6 +307,8 @@ class Records:
             problems += [f"{where}: '{p}' in from is not a version id" for p in missing]
             if version.get("status", "planned") not in STATUSES:
                 add(f"{where}: status must be one of {', '.join(STATUSES)}")
+            if version.get("accepted") and version.get("status") != "adopted":
+                add(f"{where}: accepted is for adopted versions, move it to note")
             if version.get("from") and not version.get("adds") and not version.get("removes"):
                 add(f"{where}: say what changed with adds or removes")
         if problems:

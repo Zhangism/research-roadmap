@@ -17,23 +17,19 @@ An agent skill for keeping track of a research project. It records which version
 
 ## Installation
 
-| Environment | How to install |
-| --- | --- |
-| Claude Code | `/plugin install research-roadmap --marketplace Zhangism/research-roadmap` |
-| Codex, Cursor and other agents | `npx skills add Zhangism/research-roadmap` |
-| By hand | Copy `skills/research-roadmap/` to the skill folder of your agent, for example `~/.agents/skills/` |
-
-The skill needs Python 3.11 or later and no other packages. If the agent does not see it right away, start a new session.
-
-Then open your research project and send the following prompt. It also installs the skill if it is missing.
+Open your research project and send this prompt to your agent.
 
 ```text
-Set up a research roadmap for this project.
-If the research-roadmap skill is missing, install it from
-https://github.com/Zhangism/research-roadmap
+Read SETUP.md at https://github.com/Zhangism/research-roadmap,
+install and test research-roadmap,
+then set up a roadmap for this project.
 ```
 
-The agent reads the README, the notes and the run folders first, and then asks only for what is missing, such as the baseline or the metrics that count. It can turn existing notes and result tables into records. The page is available in English and Chinese.
+The agent chooses the place for its environment, copies only the files needed for use and tests the copy. Then it reads the README, the notes and the run folders of your project, and asks only for what is missing, such as the baseline or the metrics that count. It can turn existing notes and result tables into records.
+
+The records and the page take the language of your prompt. To change it later, just tell the agent. The page's own labels are available in English and Chinese.
+
+Any agent that can work on the files of your project will do, such as Claude Code or Codex. The skill needs Python 3.11 or later and no other packages. To update the skill, send the prompt again.
 
 To see a page before installing, clone the repository and open `examples/terrain/research/roadmap.html` in a browser.
 
@@ -41,12 +37,12 @@ To see a page before installing, clone the repository and open `examples/terrain
 
 | Your request | What the agent does |
 | --- | --- |
-| "Where do we stand? What have we tried against overfitting?" | Answers from the records and changes nothing |
-| "The runs with the new loss are done." | Reads the numbers, compares them with the criterion set beforehand, and records whether to adopt the change and why |
-| "What should we try next?" | Suggests an experiment and says which result would justify adopting the change |
-| "The validation split was wrong." | Marks the affected results as invalid and reviews the conclusions based on them |
-| "Keep going overnight." | Works within the permissions you gave and leaves a summary |
-| "Is this conclusion solid?" | Asks an independent agent to try to refute it |
+| "Which directions are planned?" | Lists planned and running versions, each with its idea, its criterion and what it is waiting for |
+| "What did we drop, and why?" | Lists the dropped versions with their numbers and reasons, and names those worth another try |
+| "Show me the progress page." | Brings the roadmap up to date and opens it |
+| "I'm going to sleep. Plan the experiments yourself and record them." | Chooses experiments from the plan and the open issues, judges and records each result, and has a summary for you in the morning |
+| "The validation split was wrong." | Marks the affected results as invalid and lists every version that has to be judged again |
+| "Switch the project to Chinese." | Translates the records and the page. Numbers and ids stay the same |
 
 The skill has five short sets of rules: [setup](skills/research-roadmap/references/setup.md), [records](skills/research-roadmap/references/records.md), [experiments](skills/research-roadmap/references/experiments.md), [unattended work](skills/research-roadmap/references/unattended.md) and [review](skills/research-roadmap/references/review.md). The agent reads only those that a request needs. You can edit them to suit your project. The setup rules list [what is safe to change](skills/research-roadmap/references/setup.md#what-can-be-adapted).
 

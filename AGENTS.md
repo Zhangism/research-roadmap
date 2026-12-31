@@ -4,7 +4,9 @@ This repository holds one skill, `skills/research-roadmap/`. It is not a researc
 
 ## Code
 
-| Path | Job |
+Only `skills/research-roadmap/` is installed. It must work without the rest of the repository. [SETUP.md](SETUP.md) tells the installing agent how to copy and test it.
+
+| Path in `skills/research-roadmap/` | Job |
 | --- | --- |
 | `scripts/records.py` | Load the three TOML files, check them, derive names and relations. `FIELDS` is the only definition of the format |
 | `scripts/readings.py` | Read numbers from result files, keep them, tell differences from chance |
@@ -23,4 +25,4 @@ This repository holds one skill, `skills/research-roadmap/`. It is not a researc
 - A new field or command needs a case that the existing ones cannot express. Remove one when nobody uses it.
 - Everything shown to the researcher is derived from the records and the result files. Nothing on the page is typed into the template.
 - After a change run `python -m unittest discover tests` and rebuild the example with `python ../../skills/research-roadmap/scripts/roadmap.py build` in `examples/terrain/`. For changes to the page, look at it on a wide and on a narrow screen, light and dark.
-- Keep both READMEs in step, and renew the pictures in `docs/assets/` when the page looks different. The Chinese ones show the example with translated names. The version number in `plugin.json` changes with every release, together with `CHANGELOG.md`.
+- Keep both READMEs in step, and renew the pictures in `docs/assets/` when the page looks different. The Chinese ones show the example with translated names. The version number in the `metadata` of `SKILL.md` changes with every release, together with `CHANGELOG.md`.

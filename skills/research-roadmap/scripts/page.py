@@ -32,6 +32,8 @@ def _media(records: Records, vid: str) -> list:
         for condition in records.conditions if "{condition}" in entry["file"] else [None]:
             path = records.root / fill(entry["file"], condition=condition)
             kind = TYPES.get(path.suffix.lower())
+            if kind and not path.is_file() and records.state(vid) in ("planned", "running"):
+                continue   # its runs will make it
             if not path.is_file() or not kind:
                 problems.append(f"roadmap.toml: versions '{vid}': media file {fill(entry['file'], condition=condition)} "
                                 + ("does not exist" if kind else f"must be one of {', '.join(TYPES)}"))
@@ -47,7 +49,7 @@ def _versions(records: Records, readings: Readings, place: dict) -> list:
     out = []
     for vid, version in records.versions.items():
         start, added, removed = records.recipe(vid)
-        entry = {k: str(version[k]) for k in ("date", "rejudged", "provisional", "idea", "criterion", "finding", "note", "commit") if k in version}
+        entry = {k: str(version[k]) for k in ("date", "rejudged", "provisional", "idea", "criterion", "finding", "accepted", "note", "commit") if k in version}
         entry |= {"id": vid, "name": records.name(vid), "state": records.state(vid), "at": place[vid],
                   "parents": records.parents(vid), "children": [c for c in records.versions if vid in records.parents(c)],
                   "recipe": {"start": start, "added": added, "removed": removed},

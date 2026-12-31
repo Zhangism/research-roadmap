@@ -1,8 +1,10 @@
 ---
 name: research-roadmap
-description: Keeps track of a research project in its own repository. Records which version of the method is in use, what was tried and why it was kept or dropped, results read from run outputs, open issues and decisions, and builds a one-page roadmap from them. Use it when the user wants to start or resume a research project, asks where the project stands or what was tried, wants to plan, compare or judge an experiment, record a result, an issue or a decision, run experiments unattended, check a conclusion, or see or update the roadmap page, in any language. Do not use it for general coding, writing or literature questions that do not touch the state of a project.
+description: Keeps track of a research project in its own repository. Records which version of the method is in use, what was tried and why it was kept or dropped, results read from run outputs, open issues and decisions, and builds a one-page roadmap from them. Use it when the user wants to start or resume a research project, asks where the project stands, what is planned, or what was tried or dropped, wants to plan, compare or judge an experiment, record a result, an issue or a decision, hand over experiments for the night, check a conclusion, or see or update the roadmap page, in any language. Do not use it for general coding, writing or literature questions that do not touch the state of a project.
 license: MIT
 compatibility: Python 3.11 or later, no other packages.
+metadata:
+  version: "1.1.0"
 ---
 
 # Research roadmap
@@ -36,11 +38,12 @@ Read only what the request needs.
 
 | Request | Rules |
 | --- | --- |
-| Where the project stands, what was tried | None. Answer from the digest and `show`, and change nothing |
-| Set up a project, take over existing notes, change what is recorded | [references/setup.md](references/setup.md) |
-| Record a version, result, issue or decision, clean up, finish a project | [references/records.md](references/records.md) |
+| Where the project stands, what is planned, what was tried or dropped and why | None. Answer from the digest and `show`, and change nothing |
+| See the page | None. See "The page" below |
+| Set up a project, take over existing notes, change what is recorded or its language | [references/setup.md](references/setup.md) |
+| Record a version, result, issue or decision, deal with wrong data or invalid results, clean up, finish a project | [references/records.md](references/records.md) |
 | Plan, compare or judge experiments | [references/experiments.md](references/experiments.md) |
-| Work for hours without the researcher, or resume such work | [references/unattended.md](references/unattended.md) |
+| Work for hours or overnight without the researcher, or resume such work | [references/unattended.md](references/unattended.md) |
 | Get a second opinion on a plan or a conclusion | [references/review.md](references/review.md) |
 
 ## What always holds
@@ -51,9 +54,11 @@ Read only what the request needs.
 - **A difference counts only if the repeats confirm it.** `show` and the page say when it may be chance.
 - **Nothing is quietly rewritten.** A new decision or finding names the one it replaces. When a verdict on a version changes, its `note` keeps the old one and the reason. Invalid results are marked void, not deleted. A verdict that lacks firm evidence is marked provisional.
 - **The researcher decides** on the goal, the evaluation protocol, paid resources, publishing and deleting, unless a standing permission in `record.toml` covers it. Record `by = "user"` only for what they said about this very matter, with a quote.
-- **Bookkeeping stays with you.** Settle the items under "To settle (agent)" yourself. Bring the researcher only questions about the research, each with a suggestion and a reason.
-- **Plain words.** Names, findings and questions must make sense to someone who has not seen the code. Leave out run names and internal codes. Write in the language the records already use, and answer the researcher in theirs.
+- **Bookkeeping stays with you.** Settle what `check` lists yourself. Bring the researcher only questions about the research, each with a suggestion and a reason.
+- **Plain words.** Names, findings and questions must make sense to someone who has not seen the code. Leave out run names and internal codes. Write in the language the records already use, and answer the researcher in theirs. [references/setup.md](references/setup.md) says how to change the language of a project.
 
 ## The page
 
-`research/roadmap.html` is one file that opens in any browser. Rebuild it after a new finding, decision or change of status, not after every reading, and commit `research/` the way the project handles commits. If the project publishes it, `page_url` in `roadmap.toml` holds the address. Update the page at that address and do not create a second one. Publishing for the first time needs the researcher's consent.
+`research/roadmap.html` is one file that opens in any browser. When the researcher wants to see it, build it and open it for them, or hand over the file if they are not at this machine. `roadmap.html#<id>` opens at a version, so link to the one you talk about. Say in a sentence or two what is new.
+
+Rebuild it after a new finding, decision or change of status, not after every reading, and commit `research/` the way the project handles commits. If the project publishes it, `page_url` in `roadmap.toml` holds the address. Update the page at that address and do not create a second one. Publishing for the first time needs the researcher's consent.

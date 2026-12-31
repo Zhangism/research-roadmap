@@ -7,8 +7,8 @@
 | A change to the method is worth trying | A version with `status = "planned"`, `idea` and `criterion` |
 | Its runs start | `status = "running"` |
 | Its results are in | `finding`, the new status and `date`, in the same turn |
-| The results look odd, or the code behind them is not in the repository | The same, with `provisional` set to the reason, and an issue |
-| It becomes the version in use | Also set `current` to its id. Nothing else says which version is in use |
+| The results look odd, or nobody can say which code they come from | The same, with `provisional` set to the reason, and an issue |
+| It becomes the version in use | Also set `current` to its id. Nothing else says which version is in use. Then go through the planned versions: move `from` where the idea now belongs on the new one, and check the limits in their criteria |
 | A run crashes or a setting was wrong | Nothing here. Delete the bad results and run again. If the fix changes a setting that a comparison depends on, both sides need it |
 | Something looks wrong in the method, data or evaluation | An issue |
 | Something was learned that is not a version, such as the cause of an error | A finding |
@@ -18,7 +18,7 @@
 
 A version is a change to the method. Another seed, a longer run or another dataset is not. Those are repeats, conditions or sweeps of the same version.
 
-Ids must be unique across all entries. Texts are one or two sentences with the main point first. Give a parameter value only where the entry is about it.
+Ids must be unique across all entries. Texts are one or two sentences with the main point first. Call a version by its name, because "the version in use" is soon another one. Give a parameter value only where the entry is about it.
 
 ## roadmap.toml
 
@@ -50,11 +50,12 @@ A difference counts if it is larger than `noise`. Without `noise` it counts if t
 - `adds`, `removes`: the change in a few words. The name on the page is made from it. To replace a part, remove the old one and add the new one. `removes` must repeat a part exactly as it was added.
 - `status`: `planned`, `running`, `adopted`, `shelved` (promising, and you can say when to try it again), `rejected` (no gain, or a loss that is not worth it), or `control` (made only to compare with).
 - `idea`: what changes and why it should help. `criterion`: what result would lead to adoption. `finding`: what the results showed.
-- `note`: anything else, such as why a loss was accepted, when to try again, or an earlier verdict that was overturned.
+- `accepted`: why an adopted version stays although it loses somewhere or brings no clear gain. `check` asks for it.
+- `note`: anything else, such as when to try again, or an earlier verdict that was overturned.
 - `date`: the day of the verdict, until then the day it was planned. `rejudged`: the day it was judged again.
 - `provisional`: why the verdict does not stand on firm ground yet, such as results that are void or cannot be reproduced. The map shows it. Remove it when the verdict is confirmed.
 - `commit`: a commit that contains the code, so that a version can be found again after it was removed.
-- `media`: pictures or videos, such as `[{ file = "research/media/{condition}-x.png", label = "Output" }]`. They are built into the page, so keep them small. Use the same labels in all versions, then two versions can be shown side by side.
+- `media`: pictures or videos, such as `[{ file = "research/media/{condition}-x.png", label = "Output" }]`. They are built into the page, so keep them small. Planned and running versions may name files that do not exist yet. Use the same labels in all versions, then two versions can be shown side by side.
 
 **`[[references]]`**: rows that are not versions of the method, such as a published method or an upper bound that uses the truth. `id`, `label`, `run`, `about`.
 
@@ -66,9 +67,9 @@ A difference counts if it is larger than `noise`. Without `noise` it counts if t
 
 ## Invalid results
 
-1. Find out what else was made with the same data or code. If it may be affected, ask.
+1. Find out exactly what is wrong and what else was made with the same data or code, including metrics that use it. Ask if the researcher's words can mean two things. If nobody can answer, void what is affected in the likelier sense and say so, because a void can be taken back.
 2. Enter the void. `build` lists every version whose verdict rests on it, also where only the version it was compared with is void. Look through findings, decisions and issues yourself.
-3. Judge each version again with what is still valid. If the verdict holds, set `rejudged`. If too little is left, keep the status and set `provisional`, also for the version in use. If it changes, put the old verdict into `note`.
+3. Judge each version again with what is still valid. If the verdict holds, set `rejudged` and take out of the finding what no longer holds. If too little is left, keep the status and set `provisional`, also for the version in use. If it changes, put the old verdict into `note`.
 4. Corrected data and a corrected metric are new ones. Give them a new `id` or `key` and let the reruns write to new folders, because a void also covers later results under the old names. Set `retired = true` on the old one when the new one is complete.
 
 ## issues.toml

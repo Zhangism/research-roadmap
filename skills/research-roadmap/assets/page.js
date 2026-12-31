@@ -20,8 +20,9 @@ function cell(id, key, condition = view.condition, cells) {
   return { mean: mean(values.map(mean)), sd: list.length === 1 ? deviation(values[0]) : null, n: Math.min(...values.map(v => v.length)) };
 }
 const compare = (a, b, m, condition = view.condition) => compareCells(each(condition, m).map(c => raw(a, m.key, c)), each(condition, m).map(c => raw(b, m.key, c)), each(condition, m), m);
-/* Conditions under which a version is clearly worse than the one it was built on. The average does not show them. */
-const losses = (v, m) => view.condition === ALL && v.parents?.length ? each(ALL, m).filter(c => compare(v.id, v.parents[0], m, c)?.verdict === "worse") : [];
+/* Conditions under which a version is clearly worse than the one it was built on, whatever condition is shown. */
+const losses = (v, m) => ids.length > 1 && !m.shared && v.parents?.length ? ids.filter(c => { const d = compare(v.id, v.parents[0], m, c); return d?.verdict === "worse" && d.margin != null; }) : [];
+const stateOf = v => [t(v.state), v.provisional && t("provisional")].filter(Boolean).join(t("comma"));
 const tone = d => ({ better: "good", worse: "bad" })[d?.verdict] ?? "mute";
 const fixed = (value, m) => value.toFixed(m.digits).replace("-", "−");
 const signed = (value, m) => (value > 0 ? "+" : "") + fixed(value, m);
@@ -53,7 +54,7 @@ const svg = (tag, props, text) => {
 };
 const nameOf = id => entries.get(id).name.replace(/^\+ /, "");
 const doubled = new Set([...entries.values()].map(e => e.name).filter((name, i, all) => all.indexOf(name) !== i));
-const fullName = e => doubled.has(e.name) && e.parents?.length ? `${e.name} (${t("on", { name: nameOf(e.parents[0]) })})` : e.name;
+const fullName = e => doubled.has(e.name) && e.parents?.length ? e.name + t("bracket", { text: t("on", { name: nameOf(e.parents[0]) }) }) : e.name;
 const labelOf = condition => D.conditions.find(c => c.id === condition)?.label ?? "";
 const open = id => () => showPanel(id);
 const chip = id => h("button.chip", { type: "button", onclick: open(id) }, fullName(entries.get(id)).replace(/^\+ /, ""));
@@ -67,7 +68,7 @@ const select = (key, options, value, onchange) => h("label", null, h("span", nul
 function valueText(c, m) {
   if (!c) return h("span.none", null, "–");
   if (c.void) return h("span.none", { title: t("voidReason", c.void) }, c.mean != null && [h("s", null, fixed(c.mean, m)), " "], t("void"));
-  return h("span", { title: [c.sd != null && `±${fixed(c.sd, m)}`, c.n > 1 && t("repeats", { n: c.n })].filter(Boolean).join(", ") || null }, fixed(c.mean, m));
+  return h("span", { title: [c.sd != null && `±${fixed(c.sd, m)}`, c.n > 1 && t("repeats", { n: c.n })].filter(Boolean).join(t("comma")) || null }, fixed(c.mean, m));
 }
 const changeText = (d, m, tag = "small") => d && h(`${tag}.${tone(d)}`, d.verdict === "unclear" ? { title: t("unclear") } : null, `${d.verdict === "unclear" ? "≈ " : ""}${signed(d.change, m)}`);
 
@@ -97,11 +98,11 @@ function top() {
     h("h1", null, D.title),
     D.question && h("p.question", null, D.question),
     h("p.stamp", null, t("updated", { date: D.stamp })),
-    h(".using", null, h("div", null, h("p.mute", null, t("current")), h("button.link", { type: "button", onclick: open(now.id) }, nameOf(now.id)),
+    h(".using", null, h("div", null, h("p.mute", null, stateOf(now)), h("button.link", { type: "button", onclick: open(now.id) }, nameOf(now.id)),
       added.length + removed.length > 0 && h("ul.steps", null, h("li", null, start), added.map(part => h("li", null, `+ ${part}`)), removed.map(part => h("li", null, `− ${part}`))),
-      now.finding && h("p.finding", null, now.finding)),
+      now.finding && h("p.finding", null, now.finding), now.provisional && h("p.old", null, `${t("provisional")}${t("colon")}${now.provisional}`)),
       now.media.length > 0 && h(".gallery", null, now.media.slice(0, 2).map(m => picture(m, now)))),
-    pending.length > 0 && h(".todo", null, h("h2", null, t("waiting")), h("ul", null, pending.map(e => h("li", null, h("p", null, h("b", null, e.question)), e.recommend && h("p", null, `${t("recommend")}: ${e.recommend}`))))),
+    pending.length > 0 && h(".todo", null, h("h2", null, t("waiting")), h("ul", null, pending.map(e => h("li", null, h("p", null, h("b", null, e.question)), e.recommend && h("p", null, `${t("recommend")}${t("colon")}${e.recommend}`))))),
     active.length > 0 && h("ul.active", null, active.map(v => {
       const [done, total] = v.progress;
       return h("li", null, h("span.mute", null, t(v.state)), h("button.link", { type: "button", onclick: open(v.id) }, v.name),
@@ -173,9 +174,9 @@ function route() {
     for (const node of stage.querySelectorAll(".node")) node.classList.toggle("on", near.has(node.dataset.id));
   };
   const node = v => {
-    const [x, y] = spot(v.at), lost = losses(v, m), state = v.provisional ? `${t(v.state)}, ${t("provisional")}` : t(v.state);
-    const text = [state, v.parents.length && `${t("from")} ${v.parents.map(nameOf).join(t("and"))}`].filter(Boolean).join(". ");
-    return h(`button.node.${v.state}${main.includes(v.id) ? ".path" : ""}${v.provisional ? ".provisional" : ""}`, { type: "button", "data-id": v.id, title: [v.name, v.provisional && `${t("provisional")}: ${v.provisional}`, v.finding ?? v.idea].filter(Boolean).join("\n"), style: { left: `${x}px`, top: `${y}px`, width: `${NODE.w}px`, height: `${NODE.h}px` },
+    const [x, y] = spot(v.at), lost = losses(v, m), state = t(v.provisional ? "provisional" : v.state);   // the box shows the state as well, by colour and border
+    const text = [stateOf(v), v.parents.length && `${t("from")} ${v.parents.map(nameOf).join(t("and"))}`].filter(Boolean).join(t("stop"));
+    return h(`button.node.${v.state}${main.includes(v.id) ? ".path" : ""}${v.provisional ? ".provisional" : ""}`, { type: "button", "data-id": v.id, title: [v.name, stateOf(v), v.provisional && `${t("provisional")}${t("colon")}${v.provisional}`, v.finding ?? v.idea].filter(Boolean).join("\n"), style: { left: `${x}px`, top: `${y}px`, width: `${NODE.w}px`, height: `${NODE.h}px` },
       onclick: () => dragged || showPanel(v.id), onmouseenter: () => light(v.id), onmouseleave: () => light(), onfocus: e => e.target.matches(":focus-visible") && light(v.id), onblur: () => light() },
       h("b", null, v.name), h("span", null, h("span.state", { "aria-label": text }, state), h("span.num", null, lost.length > 0 && h("span.bad", { title: t("worseOn", { names: lost.map(labelOf).join(t("and")) }) }, down()), reading(v, m, true))));
   };
@@ -223,7 +224,7 @@ function table() {
   const rows = view.show === "ranked" ? [...D.versions].sort((a, b) => rank(a) - rank(b)) : D.versions.filter(v => view.show === "all" || view.show === v.state || view.show === "main" && main.includes(v.id));
   const lost = (v, m) => { const names = losses(v, m).map(labelOf).join(t("and")); return names && h("small.bad", null, down(), t("worseOn", { names })); };
   const row = v => h(`tr.${v.state}`, { onclick: () => getSelection().isCollapsed && showPanel(v.id) },
-    h("td", null, h("button.link.name", { type: "button", onclick: e => { e.stopPropagation(); showPanel(v.id); } }, v.name), h("span.tag", null, t(v.state), v.provisional && `, ${t("provisional")}`), (v.finding || v.idea) && h("p", null, v.finding || v.idea)),
+    h("td", null, h("button.link.name", { type: "button", onclick: e => { e.stopPropagation(); showPanel(v.id); } }, v.name), h("span.tag", null, stateOf(v)), (v.finding || v.idea) && h("p", null, v.finding || v.idea)),
     columns.map(m => h("td", { class: m.key === view.metric ? "pick" : "m" }, reading(v, m), lost(v, m))));
   return h("section", { id: "versions" }, heading("versions", h(".pair", null, select("filterStatus", [["all", t("all")], ["main", t("mainPath")], ["ranked", t("ranked", { name: chosen.label })], ...states.map(s => [s, t(s)])], view.show, id => set({ show: id })))),
     h(".scroll", null, h("table.versions", null, h("thead", null, h("tr", null, h("th"), columns.map(m => h("th", { class: m.key === view.metric ? "pick" : "m" }, m.label, unitRow(m))))), h("tbody", null, rows.map(row)))));
@@ -255,7 +256,7 @@ function contributions() {
   };
   return h("section", { id: "contributions" }, heading("ablations"), h(".scroll", null, h("table.parts", null,
     h("thead", null, h("tr", null, h("th"), headline.map(m => h("th", null, m.label, unitRow(m))))),
-    h("tbody", null, D.comparisons.map(c => h("tr", null, h("td", null, c.label, c.about && h("small", null, c.about), h("small", null, `${t("with")}: ${nameOf(c.with)}`), h("small", null, `${t("without")}: ${nameOf(c.without)}`),
+    h("tbody", null, D.comparisons.map(c => h("tr", null, h("td", null, c.label, c.about && h("small", null, c.about), h("small", null, `${t("with")}${t("colon")}${nameOf(c.with)}`), h("small", null, `${t("without")}${t("colon")}${nameOf(c.without)}`),
       !c.current && h("small.old", null, t("notCurrent"))), headline.map(m => bar(c, m))))))));
 }
 
@@ -263,7 +264,7 @@ function contributions() {
 function sweeps() {
   if (!D.sweeps.length) return null;
   const m = metrics.get(view.metric);
-  return h("section", { id: "sweeps" }, heading("sweeps", h("span.mute", null, `${m.label}${m.unit ? ` (${m.unit})` : ""}, ${t(m.better)}`)), D.sweeps.map(s => {
+  return h("section", { id: "sweeps" }, heading("sweeps", h("span.mute", null, m.label + (m.unit ? t("bracket", { text: m.unit }) : "") + t("comma") + t(m.better))), D.sweeps.map(s => {
     const extra = s.series.filter(x => x.id !== D.current && x.id !== D.baseline).map(x => x.id), colour = id => id === D.current ? "var(--route)" : id === D.baseline ? "var(--mute)" : `var(--s${extra.indexOf(id) + 1})`;
     const series = s.series.map(x => ({ name: nameOf(x.id), colour: colour(x.id), cells: x.cells.map(cells => cell(null, m.key, view.condition, cells)) }));
     const box = h(".chart"), some = series.some(x => x.cells.some(c => c?.n));
@@ -286,7 +287,7 @@ function chart(box, sweep, series, m) {
   const points = series.flatMap(s => s.cells).filter(c => c?.n), place = v => sweep.log ? Math.log(v) : +v, [first, final] = [place(sweep.values[0]), place(sweep.values.at(-1))];
   const { list: ys, digits } = ticks(Math.min(...points.map(c => c.mean - (c.sd ?? 0))), Math.max(...points.map(c => c.mean + (c.sd ?? 0))));
   const X = v => left + (final > first ? (place(v) - first) / (final - first) : 0.5) * (width - left - right), Y = v => head + (ys.at(-1) - v) / (ys.at(-1) - ys[0]) * (height - head - bottom);
-  const plot = svg("svg", { viewBox: `0 0 ${width} ${height}`, height, role: "img", "aria-label": `${sweep.label}, ${m.label}` }), text = (x, y, value, anchor) => plot.append(svg("text", { x, y, "text-anchor": anchor }, value));
+  const plot = svg("svg", { viewBox: `0 0 ${width} ${height}`, height, role: "img", "aria-label": sweep.label + t("comma") + m.label }), text = (x, y, value, anchor) => plot.append(svg("text", { x, y, "text-anchor": anchor }, value));
   for (const v of ys) { plot.append(svg("line", { x1: left, x2: width - right, y1: Y(v), y2: Y(v), class: "grid" })); text(left - 10, Y(v) + 4, fixed(v, { digits }), "end"); }
   let last = -99;
   for (const v of sweep.values) if (X(v) - last > 12 + 8 * String(v).length) { text(X(v), height - bottom + 20, v, "middle"); last = X(v); }
@@ -315,46 +316,46 @@ function chart(box, sweep, series, m) {
 /* ---- issues, decisions, definitions ---- */
 const words = e => e.decision || e.text || e.question;
 function issues() {
-  const card = i => h("details", null, h("summary", null, h("b", null, i.title), !i.resolved && h("span.mute", null, t(i.state ?? "open")), h("time", null, i.resolved ?? i.found), !i.resolved && i.next && h("p", null, `${t("next")}: ${i.next}`)),
+  const card = i => h("details", null, h("summary", null, h("b", null, i.title), !i.resolved && h("span.mute", null, t(i.state ?? "open")), h("time", null, i.resolved ?? i.found), !i.resolved && i.next && h("p", null, `${t("next")}${t("colon")}${i.next}`)),
     facts([["symptom", i.symptom], ["guess", i.guess], ["fix", i.fix], ["concerns", i.versions?.length && h(".chips", null, i.versions.map(chip))]]));
   const [unsolved, solved] = [D.issues.filter(i => !i.resolved), D.issues.filter(i => i.resolved)];
   return D.issues.length > 0 && h("section", { id: "issues" }, heading("issues", h("span.mute", null, `${unsolved.length}`)), unsolved.map(card),
-    solved.length > 0 && h("details", null, h("summary", null, h("b.mute", null, `${t("resolvedIssues")} (${solved.length})`)), h("div", null, solved.map(card))));
+    solved.length > 0 && h("details", null, h("summary", null, h("b.mute", null, t("resolvedIssues") + t("bracket", { text: solved.length }))), h("div", null, solved.map(card))));
 }
 function log() {
   const list = D.log.filter(e => e.decision || e.kind === "finding");
   if (!list.length) return null;
   const item = e => h(`li${e.replacedBy ? ".replaced" : ""}`, null, h("time", null, e.date), h("div", null, h("p", null, words(e)), e.why && h("p", null, e.why), e.quote && h("p", null, h("q", null, e.quote)),
-    h("p", null, h("small", null, [e.kind === "finding" ? t("finding") : t(`by_${e.by}`), e.evidence?.length && `${t("evidence")}: ${e.evidence.join(", ")}`, e.replacedBy && t("replacedBy", { name: words(D.log.find(x => x.id === e.replacedBy)) })].filter(Boolean).join(". ")))));
+    h("p", null, h("small", null, [e.kind === "finding" ? t("finding") : t(`by_${e.by}`), e.evidence?.length && `${t("evidence")}${t("colon")}${e.evidence.join(t("comma"))}`, e.replacedBy && t("replacedBy", { name: words(D.log.find(x => x.id === e.replacedBy)) })].filter(Boolean).join(t("stop"))))));
   return h("section", { id: "decisions" }, heading("decisions"), h("ul.log", null, list.slice(0, 8).map(item)),
     list.length > 8 && h("details", null, h("summary", null, t("older")), h("ul.log", null, list.slice(8).map(item))));
 }
 function definitions() {
   const about = [...D.metrics.map(m => [m.label, [t(m.better), m.about]]), ...D.conditions.map(c => [c.label, [c.about]]), ...D.references.map(r => [r.name, [r.about]]), ...D.voids.map(v => [t("void"), [t("voidReason", v)]]), ["≈", [t("unclear")]], ids.length > 1 && [h("span.bad", null, down()), [t("worseNote")]]].filter(Boolean);
   return h("section", { id: "definitions" }, h("details", null, h("summary", null, h("b", null, t("definitions"))),
-    h("dl.facts", null, about.filter(([name, text]) => name && text.some(Boolean)).map(([name, text]) => [h("dt", null, name), h("dd", null, text.filter(Boolean).join(". "))]))));
+    h("dl.facts", null, about.filter(([name, text]) => name && text.some(Boolean)).map(([name, text]) => [h("dt", null, name), h("dd", null, text.filter(Boolean).join(t("stop")))]))));
 }
 
 /* ---- details of one version ---- */
 const panel = document.getElementById("panel");
 function showPanel(id) {
-  const v = entries.get(id), isVersion = "state" in v, base = id !== D.baseline;
+  const v = entries.get(id), isVersion = "state" in v, base = [v.parents?.[0], D.baseline].find(o => o && o !== id && D.metrics.some(m => ids.some(c => compare(id, o, m, c))));
   const rows = D.metrics.filter(m => ids.some(c => raw(id, m.key, c))).map(m => h("tr", null, h("td", null, m.label, unitRow(m)),
-    ids.map(c => { const x = cell(id, m.key, c); return h("td", null, valueText(x, m), x?.sd != null && h("small", null, `±${fixed(x.sd, m)}`), base && changeText(compare(id, D.baseline, m, c), m)); })));
+    ids.map(c => { const x = cell(id, m.key, c); return h("td", null, valueText(x, m), x?.sd != null && h("small", null, `±${fixed(x.sd, m)}`), base && changeText(compare(id, base, m, c), m)); })));
   const voids = D.voids.filter((_, i) => Object.values(v.cells).some(c => Object.values(c).some(x => x.x === i)));
   const linked = D.issues.filter(i => i.versions?.includes(id)), notes = D.log.filter(e => e.versions?.includes(id) && !e.replacedBy);
   const title = h("h2", { id: "panel-title", tabindex: -1 }, v.name), { start, added, removed } = v.recipe ?? {};
   panel.replaceChildren(h(".inside", null,
-    h("header", null, h("div", null, title, h("p.mute", null, [t(isVersion ? v.state : "reference"), v.date].filter(Boolean).join(t("comma")))), h("button.close", { type: "button", "aria-label": t("close"), onclick: () => panel.close() }, "×")),
-    facts([["idea", v.idea || v.about], ["criterion", v.criterion], ["finding", v.finding], ["note", v.note]]),
-    v.provisional && h("p.old", null, `${t("provisional")}: ${v.provisional}`),
+    h("header", null, h("div", null, title, h("p.mute", null, [isVersion ? stateOf(v) : t("reference"), v.date].filter(Boolean).join(t("comma")))), h("button.close", { type: "button", "aria-label": t("close"), onclick: () => panel.close() }, "×")),
+    facts([["idea", v.idea || v.about], ["criterion", v.criterion], ["finding", v.finding], ["accepted", v.accepted], ["note", v.note]]),
+    v.provisional && h("p.old", null, `${t("provisional")}${t("colon")}${v.provisional}`),
     voids.map(x => h("p.old", null, t("voidReason", x))),
     v.media?.length > 0 && h(".gallery", null, v.media.map(m => picture(m, v))),
-    rows.length > 0 && h("div", null, h("h3", null, t("results")), base && h("p.hint", null, t("comparedWith", { name: nameOf(D.baseline) })), h(".scroll", null, h("table", null,
+    rows.length > 0 && h("div", null, h("h3", null, t("results")), base && h("p.hint", null, t("comparedWith", { name: nameOf(base) })), h(".scroll", null, h("table", null,
       ids.length > 1 && h("thead", null, h("tr", null, h("th"), D.conditions.map(c => h("th", null, c.label)))), h("tbody", null, rows)))),
     isVersion && facts([["from", v.parents.length && h(".chips", null, v.parents.map(chip))], ["leadsTo", v.children.length && h(".chips", null, v.children.map(chip))],
       ["contains", [start, ...added.map(p => ` + ${p}`), ...removed.map(p => ` − ${p}`)].join("")], ["issues", linked.length && linked.map(i => h("p", null, i.title))],
-      ["decisions", notes.length && notes.map(e => h("p", null, e.decision || e.text || `${t("waiting")}: ${e.question}`))], ["run", v.run], ["commit", v.commit]])));
+      ["decisions", notes.length && notes.map(e => h("p", null, e.decision || e.text || `${t("waiting")}${t("colon")}${e.question}`))], ["run", v.run], ["commit", v.commit]])));
   if (!panel.open) panel.showModal();
   panel.scrollTop = 0;
   title.focus();
@@ -388,7 +389,7 @@ let closed = [];
 addEventListener("beforeprint", () => {
   closed = [...document.querySelectorAll("details:not([open])")];
   for (const box of closed) box.open = true;
-  printed.textContent = [...document.querySelectorAll(".controls select")].map(s => `${s.getAttribute("aria-label")}: ${s.selectedOptions[0].text}`).join(". ");
+  printed.textContent = [...document.querySelectorAll(".controls select")].map(s => `${s.getAttribute("aria-label")}${t("colon")}${s.selectedOptions[0].text}`).join(t("stop"));
   fitPaper(true);
 });
 addEventListener("afterprint", () => { for (const box of closed) box.open = false; fitPaper(false); });

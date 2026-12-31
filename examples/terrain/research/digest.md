@@ -1,6 +1,6 @@
 # Terrain from sparse samples
 
-Updated 2026-12-31 15:51 UTC. Last entry 2026-12-14.
+Updated 2026-12-31 16:52 UTC, last entry 2026-12-14
 
 **Question** How well can a height map be rebuilt from 150 noisy point samples, with and without a cliff?
 
@@ -8,7 +8,7 @@ Updated 2026-12-31 15:51 UTC. Last entry 2026-12-14.
 
 ## Waiting for you
 
-- `sample-budget` May a version choose where its last 30 samples go, or must all versions use the same random samples? Suggested: Allow it, and report it apart from the versions that use random samples, because it changes what is given to the method. (concerns edge-samples)
+- `sample-budget` May a version choose where its last 30 samples go, or must all versions use the same random samples? Suggested: Allow it, and report it apart from the versions that use random samples, because it changes what is given to the method. (Concerns: edge-samples)
 
 ## Results
 
@@ -19,7 +19,7 @@ Updated 2026-12-31 15:51 UTC. Last entry 2026-12-14.
 | RMSE away from the edge (Hills), m ↓ | 0.107±0.008 | 0.031±0.003 | 0.031±0.003 | 0.031±0.003 |
 | RMSE away from the edge (Cliffs), m ↓ | 0.068±0.005 | 0.031±0.008 | 0.034±0.020 | 0.026±0.003 |
 
-## Running, Planned
+## Planned
 
 - `edge-samples` + Samples along the edge (Planned, 0 of 10 results, waits for `sample-budget`) Criterion: Adopt if the error over the whole cliff map falls below 0.20 m and the hills stay the same.
 
@@ -37,9 +37,9 @@ Updated 2026-12-31 15:51 UTC. Last entry 2026-12-14.
 ## All versions
 
 - `nearest` Nearest sample (Start)
-- `weighted` + Distance weighting (Shelved) A clear gain over the nearest sample, but a Gaussian process has less than half its error on the hills.
+- `weighted` + Distance weighting (Shelved) A clear gain over the nearest sample, but a Gaussian process has less than half its error on the hills. Good enough where a Gaussian process is too slow.
 - `gp` + Gaussian process (Adopted) Less than half the error on the hills, no clear change over the whole cliff map. Away from the cliff the surface ripples and gets worse than the nearest sample.
-- `gp-rough` + Rougher kernel (Shelved) Less rippling on the cliffs, paid for with a higher error on the hills.
+- `gp-rough` + Rougher kernel (Shelved) Less rippling on the cliffs, paid for with a higher error on the hills. Worth another try once no surface has to cross the cliff.
 - `gp-learned` + Learned length scale (Rejected) Worse everywhere. The jump pushes the learned scale down, and the whole cliff map turns bumpy.
 - `gp-two-scales` + Separate scales for x and y (Adopted) The best result on the hills. The cliffs get worse, for the same reason as with one learned scale.
 - `split-height` + Split by height (Rejected) The ripples on the cliffs are gone. The hills are cut in two as well, and their error almost doubles.
@@ -57,4 +57,4 @@ Updated 2026-12-31 15:51 UTC. Last entry 2026-12-14.
 
 - `samples` Number of samples
 
-`roadmap.py show <id> ...` prints entries in full, with every number and what it is compared with.
+Details: `roadmap.py show <id> ...` prints an entry in full, with every number and what it is compared with.

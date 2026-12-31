@@ -104,6 +104,9 @@ class RecordChecks(unittest.TestCase):
     def test_a_verdict_needs_a_finding(self):
         self.assertIn("needs a finding", self.problems(roadmap=(HEAD + VERSIONS).replace('finding = "It helps."\n', "")))
 
+    def test_accepted_is_for_adopted_versions(self):
+        self.assertIn("move it to note", self.problems(roadmap=HEAD + VERSIONS + '[[versions]]\nid = "x"\nfrom = ["base"]\nadds = ["X"]\nstatus = "rejected"\nfinding = "f"\naccepted = "a"\n'))
+
     def test_the_version_in_use_must_be_adopted(self):
         self.assertIn("must have status 'adopted'", self.problems(roadmap=(HEAD + VERSIONS).replace('"adopted"', '"shelved"')))
 
@@ -349,6 +352,20 @@ class ReadingResults(unittest.TestCase):
             self.assertAlmostEqual(got["margin"] or 0, case["expected"]["margin"] or 0)
 
 
+class Language(unittest.TestCase):
+    def test_the_digest_follows_the_language_of_the_project(self):
+        p = Project(HEAD.replace('title = "', 'language = "zh"\nquestion = "能否更好"\ntitle = "', 1) + VERSIONS + '[[versions]]\nid = "next"\nfrom = ["good"]\nadds = ["新部件"]\nstatus = "running"\ncriterion = "更好就采用"\n',
+                    record='[[decisions]]\nid = "ask"\ndate = 2026-01-03\nquestion = "是否继续"\nversions = ["next"]\n[[permissions]]\nwhat = "夜间实验"\nlimits = "一晚"\ndate = 2026-01-01\n')
+        for name, value in (("base", 1.0), ("good", 0.5), ("next", 0.2)):
+            p.run(name, "a", value)
+        text = digest.digest(p.records(), p.readings(), LABELS["zh"], date.today(), "更新于 x")
+        for key in ("lastEntry", "waitsFor", "settle", "permissions", "limits", "concerns", "betterThan", "spreadUnknown", "question", "criterion"):
+            self.assertNotIn(LABELS["en"][key].split("{")[0].strip() + " ", text.replace(":", " "), key)
+            self.assertIn(LABELS["zh"][key].split("{")[0].strip(), text, key)
+        self.assertIn("比 good 好 0.300，波动未知", text)
+        self.assertNotRegex(text, r"[\u4e00-\u9fff] ?[(:;,]|[):;,] ?[\u4e00-\u9fff]", "full-width punctuation in Chinese")
+
+
 class Rounding(unittest.TestCase):
     def test_ties_go_away_from_zero_as_on_the_page(self):
         self.assertEqual([digest.show(v, {"digits": d}) for v, d in ((62.5, 0), (62.25, 1), (-0.125, 2), (0.1, 3), (1e6, 0))], ["63", "62.3", "-0.13", "0.100", "1000000"])
@@ -374,12 +391,12 @@ class Digest(unittest.TestCase):
 
     def test_doubtful_adoptions_are_flagged_until_explained(self):
         for good, text in ((1.0, "not clearly better than base"), (1.5, "worse than base on error (a), error (b)")):
-            for note in ("", 'note = "Simpler."\n'):
-                p = Project(HEAD + VERSIONS + note)
+            for reason, silent in (("", False), ('note = "Try it with more data."\n', False), ('accepted = "Simpler."\n', True), ('provisional = "Runs are missing."\n', True)):
+                p = Project(HEAD + VERSIONS + reason)
                 for condition in "ab":
                     p.run("base", condition, 1.0, 1.1, 1.05)
                     p.run("good", condition, good, good + 0.1, good + 0.05)
-                self.assertEqual(text in self.items(p), not note)
+                self.assertEqual(text in self.items(p), not silent)
 
     def test_verdicts_on_void_results_come_back_until_judged_again(self):
         void = '[[voids]]\ndate = 2026-01-02\nreason = "r"\nconditions = ["b"]\nversions = ["base"]\n'
@@ -428,7 +445,7 @@ class Digest(unittest.TestCase):
         self.assertIn("`d`", text, "details give way before entries do")
         text = self.text(Project(issues="".join(issue.format(n, "") for n in range(900))))
         self.assertLessEqual(len(text), digest.LIMIT)
-        self.assertIn("(Cut here.", text)
+        self.assertIn("Cut here.", text)
 
 
 class Page(unittest.TestCase):
@@ -493,6 +510,23 @@ class Page(unittest.TestCase):
         self.assertRegex(p.script("show", "size").stdout, r"Base +7.000 +–")
         self.assertIn("no entry is called 'nothing'", p.script("show", "good", "nothing").stderr)
 
+    def test_build_writes_even_if_the_reader_stops_early(self):
+        many = "".join(f'[[versions]]\nid = "v{i}-{"x" * 1500}"\nfrom = ["base"]\nadds = ["P{i}"]\nstatus = "adopted"\nfinding = "f"\n' for i in range(60))   # more than a pipe holds
+        p = Project(HEAD + VERSIONS + many)
+        process = subprocess.Popen([sys.executable, str(SKILL / "scripts" / "roadmap.py"), "--project", str(p.root), "build"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        process.stdout.readline()
+        process.stdout.close()
+        self.assertEqual((process.stderr.read(), process.wait()), (b"", 0))
+        process.stderr.close()
+        self.assertTrue((p.root / "research" / "roadmap.html").exists())
+
+    def test_media_may_come_later(self):
+        media = 'media = [{ file = "research/media/x.png", label = "Output" }]\n'
+        planned = '[[versions]]\nid = "next"\nfrom = ["good"]\nadds = ["N"]\ncriterion = "c"\n' + media
+        page.assemble(*(lambda p: (p.records(), p.readings()))(Project(HEAD + VERSIONS + planned)), LABELS["en"], "now")
+        with self.assertRaises(records.RecordError):
+            page.assemble(*(lambda p: (p.records(), p.readings()))(Project(HEAD + VERSIONS + media)), LABELS["en"], "now")
+
     def test_the_skill_folder_stays_clean(self):
         with tempfile.TemporaryDirectory() as folder:
             copy = shutil.copytree(SKILL, Path(folder) / "skill", ignore=shutil.ignore_patterns("__pycache__"))
@@ -511,6 +545,28 @@ class Shipped(unittest.TestCase):
         for section, fields in records.FIELDS.items():
             for field in fields:
                 self.assertRegex(text, rf"`(\[+)?{field}(\]+)?`|`{field} = ", f"{section}.{field}")
+
+    def test_the_skill_stands_alone(self):
+        """What SETUP.md tells the agent to copy and to test."""
+        for file in (SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")):
+            for link in re.findall(r"\]\(([^)#]+)\)", file.read_text(encoding="utf-8")):
+                if not link.startswith("http"):
+                    self.assertTrue((file.parent / link).resolve().is_relative_to(SKILL.resolve()), f"{file.name}: {link}")
+        with tempfile.TemporaryDirectory() as folder:
+            script = shutil.copytree(SKILL, Path(folder) / "installed", ignore=shutil.ignore_patterns("__pycache__")) / "scripts" / "roadmap.py"
+            project = Path(folder) / "project"
+            result = project / "outputs/baseline/main/seed0/metrics.json"
+            result.parent.mkdir(parents=True)
+            result.write_text('{"error": 0.5}')
+            run = lambda *args: subprocess.run([sys.executable, str(script), "--project", str(project), *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+            run("init", "--title", "Test")
+            run("build")
+            self.assertEqual(run("show", "baseline").splitlines()[-1], "Error (Main dataset): 0.500")
+            self.assertLessEqual({"digest.md", "readings.json", "roadmap.html"}, {f.name for f in (project / "research").iterdir()})
+
+    def test_the_version_is_in_the_changelog(self):
+        version = re.search(r'version: "([\d.]+)"', (SKILL / "SKILL.md").read_text(encoding="utf-8"))[1]
+        self.assertEqual(re.search(r"^## (\S+)", (REPO / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)[1], version)
 
     def test_links_in_the_skill_resolve(self):
         for file in (SKILL / "SKILL.md", *(SKILL / "references").glob("*.md"), *REPO.glob("*.md")):

@@ -10,6 +10,7 @@ Needs Python 3.11 or later and nothing else. Runs from any folder of the project
 
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import date, datetime, timezone
@@ -43,6 +44,10 @@ def _write(path: Path, text: str):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def load_labels(language: str) -> dict:
+    return json.loads((pages.ASSETS / "labels.json").read_text(encoding="utf-8"))[language]
+
+
 def load_readings(records: Records) -> Readings:
     try:
         return Readings(records)
@@ -52,7 +57,7 @@ def load_readings(records: Records) -> Readings:
 
 def build(records: Records, write: bool):
     readings, today = load_readings(records), date.today()
-    labels = json.loads((pages.ASSETS / "labels.json").read_text(encoding="utf-8"))[records.roadmap.get("language", "en")]
+    labels = load_labels(records.roadmap.get("language", "en"))
     render = lambda stamp: (digests.digest(records, readings, labels, today, labels["updated"].format(date=stamp)),
                             pages.render(pages.assemble(records, readings, labels, stamp)))
     targets = (records.folder / "digest.md", records.folder / "roadmap.html")
@@ -61,22 +66,22 @@ def build(records: Records, write: bool):
     old = STAMP.search(written[0].partition("**")[0].partition("\n")[2])
     texts = render(old[0] if old else datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
     fresh = texts == written
-    for line in readings.changes():
-        print(f"changed: {line}")
-    for item in digests.attention(records, readings, today):
-        print(f"to settle: {item}")
+    report = [f"changed: {line}" for line in readings.changes()] + [f"to settle: {item}" for item in digests.attention(records, readings, today)]
     if readings.gone():
-        print(f"kept: numbers of {readings.gone()} result files that no longer exist")
+        report.append(f"stored: numbers of {readings.gone()} result files that are not on this machine")
+    if write:   # before anything is printed, because the reader may stop early
+        readings.save()
+        if not fresh:
+            for path, text in zip(targets, render(datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))):
+                _write(path, text)
+    print(*report, sep="\n", end="\n" * bool(report))
     if not write:
         print("records are consistent" + ("" if fresh else ", but the digest and the page are out of date, run build"))
         return
-    readings.save()
     if fresh:
         print("the digest and the page are up to date")
         return
-    for path, text in zip(targets, render(datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))):
-        _write(path, text)
-        print(f"wrote {path}")
+    print(*(f"wrote {path}" for path in targets), sep="\n")
     if targets[1].stat().st_size > LARGE_PAGE:
         print(f"note: the page has {targets[1].stat().st_size / 1e6:.0f} MB, use smaller media files")
 
@@ -87,15 +92,15 @@ def _print_table(rows: list):
         print("  ".join(text.ljust(width) for text, width in zip(row, widths)).rstrip())
 
 
-def show_all(records: Records, readings: Readings):
+def show_all(records: Records, readings: Readings, t: dict):
     columns = [(c, k) for k in headline(records) for c in readings.scopes()]
     rows = [["id", "status", "from", "change", *(digests.place(records, c, k) for c, k in columns)]]
     for vid in records.versions:
-        rows.append([vid, records.state(vid), ", ".join(records.parents(vid)) or "–", records.name(vid), *(digests.number(records, readings, vid, c, k) for c, k in columns)])
+        rows.append([vid, records.state(vid), ", ".join(records.parents(vid)) or "–", records.name(vid), *(digests.number(records, readings, vid, c, k, t) for c, k in columns)])
     _print_table(rows)
 
 
-def show_version(records: Records, readings: Readings, name: str, others: list):
+def show_version(records: Records, readings: Readings, name: str, others: list, t: dict):
     if name in records.versions:
         print(f"state: {records.state(name)}\nconsists of: {digests.recipe(records, name)}")
         for kind, group in (("issue", records.issues), ("decision", records.decisions), ("finding", records.findings)):
@@ -105,33 +110,33 @@ def show_version(records: Records, readings: Readings, name: str, others: list):
         others = others or list(dict.fromkeys([*records.parents(name), records.roadmap["baseline"]]))
     for key in records.metrics:
         for condition in readings.scopes():
-            verdicts = [digests.against(records, readings, name, other, condition, key) for other in others if other != name]
+            verdicts = [digests.against(records, readings, name, other, condition, key, t) for other in others if other != name]
             text = "; ".join(filter(None, verdicts))
-            print(f"{digests.place(records, condition, key)}: {digests.number(records, readings, name, condition, key)}" + (f" ({text})" if text else ""))
+            print(f"{digests.place(records, condition, key)}: {digests.number(records, readings, name, condition, key, t)}" + (f" ({text})" if text else ""))
     used = {cell["void"] for c in readings.scopes() for k in records.metrics if (cell := readings.cell(name, c, k)) and "void" in cell}
     for number in sorted(used):
         print(f"void since {records.voids[number]['date']}: {records.voids[number]['reason']}")
 
 
-def show_sweep(records: Records, readings: Readings, sid: str):
+def show_sweep(records: Records, readings: Readings, sid: str, t: dict):
     sweep = records.sweeps[sid]
     for key in headline(records):
         for condition in readings.scopes():
             print(f"\n{digests.place(records, condition, key)}")
             rows = [[sweep["axis"], *map(str, sweep["values"])]]
-            rows += [[records.name(v), *(digests.number(records, readings, (sid, v, value), condition, key) for value in sweep["values"])] for v in sweep["versions"]]
+            rows += [[records.name(v), *(digests.number(records, readings, (sid, v, value), condition, key, t) for value in sweep["values"])] for v in sweep["versions"]]
             _print_table(rows)
 
 
 def show(records: Records, names: list, against: str | None):
-    readings = load_readings(records)
+    readings, t = load_readings(records), load_labels("en")   # like everything else printed for the agent
     known = records.versions | records.references
     groups = (known, records.sweeps, records.issues, records.decisions, records.findings)
     unknown = [n for n in names if not any(n in group for group in groups)] + ([against] if against and against not in known else [])
     if unknown:
         raise RecordError([f"no entry is called '{name}'" for name in unknown])
     if not names:
-        show_all(records, readings)
+        show_all(records, readings, t)
     for position, name in enumerate(names):
         if position:
             print()
@@ -142,9 +147,9 @@ def show(records: Records, names: list, against: str | None):
         if name in records.replaced:
             print(f"replaced by: {records.replaced[name]}")
         if name in known:
-            show_version(records, readings, name, [against] if against else [])
+            show_version(records, readings, name, [against] if against else [], t)
         elif name in records.sweeps:
-            show_sweep(records, readings, name)
+            show_sweep(records, readings, name, t)
 
 
 def main(argv=None) -> int:
@@ -179,4 +184,10 @@ def main(argv=None) -> int:
 if __name__ == "__main__":
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")   # Windows consoles may default to an encoding without minus signs
-    sys.exit(main())
+    try:
+        code = main()
+        sys.stdout.flush()
+    except BrokenPipeError:   # the reader, such as `head`, has seen enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        code = 0
+    sys.exit(code)

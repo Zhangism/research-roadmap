@@ -72,7 +72,7 @@ date = 2026-12-02
 idea = "Treat the terrain as one smooth random surface and take its most likely shape."
 criterion = "Adopt if the error over the whole map drops under one condition and does not rise under the other."
 finding = "Less than half the error on the hills, no clear change over the whole cliff map. Away from the cliff the surface ripples and gets worse than the nearest sample."
-note = "The rippling is accepted for now and followed up as an issue."
+accepted = "The hills gain far more. The rippling is followed up as an issue."
 media = [{ file = "research/media/{condition}-gp.png", label = "Rebuilt map" }]
 
 [[versions]]
@@ -107,7 +107,7 @@ date = 2026-12-05
 idea = "The hills vary faster from west to east, so learn one length scale per direction."
 criterion = "Adopt if the hills improve. The cliffs are left to the other line of work."
 finding = "The best result on the hills. The cliffs get worse, for the same reason as with one learned scale."
-note = "The loss on the cliffs is accepted because the other line of work deals with them."
+accepted = "The other line of work deals with the cliffs."
 media = [{ file = "research/media/{condition}-gp-two-scales.png", label = "Rebuilt map" }]
 
 [[versions]]
