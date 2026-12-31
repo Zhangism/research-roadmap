@@ -63,7 +63,7 @@ The map above comes from the [example project](examples/terrain/), which rebuild
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/compare-dark.webp">
-  <img src="docs/assets/compare-light.webp" alt="Two versions side by side. The maps rebuilt by the first version are broken into patches, those of the version in use are smooth with a clean cliff line. Below them the error of both versions on hills and cliffs, with the change.">
+  <img src="docs/assets/compare-light.webp" alt="Screenshot of the page with two versions side by side. The maps rebuilt by the first version are broken into patches, those of the version in use are smooth with a clean cliff line. Below them the error of both versions on hills and cliffs, with the change.">
 </picture>
 
 - **Numbers from files.** Tell the agent once where your runs save their results. The script reads JSON, JSONL, CSV and TSV files, and `name: value` lines in `.txt` and `.log` files. Numbers it has read are kept when you delete the runs and replaced when you repeat them.

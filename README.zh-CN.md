@@ -63,7 +63,7 @@ skill 里有五份简短的规则：[建立项目](skills/research-roadmap/refer
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/compare-dark.zh-CN.webp">
-  <img src="docs/assets/compare-light.zh-CN.webp" alt="两个版本并排对比。起点版本重建的地形碎成小块，在用版本的地形平滑，崖线清晰。下方是两个版本在丘陵和断崖上的误差以及变化。">
+  <img src="docs/assets/compare-light.zh-CN.webp" alt="效果图，两个版本并排对比。起点版本重建的地形碎成小块，在用版本的地形平滑，崖线清晰。下方是两个版本在丘陵和断崖上的误差以及变化。">
 </picture>
 
 - **数字来源。** 只需告诉 agent 一次结果文件存在哪里。脚本读取 JSON、JSONL、CSV、TSV，以及 `.txt` 和 `.log` 里一行一个的 `名称: 数值`。读过的数字在删掉实验目录后仍然保留，重跑后换成新的。
