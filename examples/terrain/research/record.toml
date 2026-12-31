@@ -1,0 +1,37 @@
+[[decisions]]
+id = "metrics"
+date = 2026-12-01
+decision = "Judge versions by the error over the whole map and by the error away from the cliff, with the same five sets of samples for all."
+why = "The jump is so high that a few misplaced points hide everything else in a single number."
+by = "user"
+quote = "Give me two numbers, one of them without the edge."
+
+[[decisions]]
+id = "two-groups"
+date = 2026-12-04
+decision = "Fit the high and the low samples separately."
+why = "Every version with one surface ripples near the jump."
+by = "agent"
+versions = ["split-height"]
+
+[[decisions]]
+id = "local-split"
+date = 2026-12-08
+decision = "Split where neighbours differ, not by height."
+why = "Splitting by height also cuts terrain that has no cliff."
+by = "agent"
+replaces = ["two-groups"]
+versions = ["split-jumps"]
+
+[[decisions]]
+id = "sample-budget"
+date = 2026-12-14
+question = "May a version choose where its last 30 samples go, or must all versions use the same random samples?"
+recommend = "Allow it, and report it apart from the versions that use random samples, because it changes what is given to the method."
+versions = ["edge-samples"]
+
+[[findings]]
+id = "spread"
+date = 2026-12-02
+text = "A new set of samples moves the error on the cliffs by up to 0.03 m, much more than on the hills. Because all versions see the same five sets, small gains can still be told apart by comparing set by set."
+evidence = ["research/readings.json"]

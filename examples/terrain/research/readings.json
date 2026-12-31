@@ -1,0 +1,1255 @@
+{
+ "about": "Written by roadmap.py from the result files named here. Do not edit.",
+ "files": {
+  "outputs/combined-rough/cliffs/seed0/metrics.json": {
+   "rmse": 0.2771736044852535,
+   "rmse_away": 0.044738400966965464,
+   "worst": 1.589351987211174
+  },
+  "outputs/combined-rough/cliffs/seed1/metrics.json": {
+   "rmse": 0.2507493942282618,
+   "rmse_away": 0.024574394841787937,
+   "worst": 1.6138844673012307
+  },
+  "outputs/combined-rough/cliffs/seed2/metrics.json": {
+   "rmse": 0.2799448552986885,
+   "rmse_away": 0.03253275055928585,
+   "worst": 1.6344738359699713
+  },
+  "outputs/combined-rough/cliffs/seed3/metrics.json": {
+   "rmse": 0.24912513394517596,
+   "rmse_away": 0.031372224028172295,
+   "worst": 1.6068718341228405
+  },
+  "outputs/combined-rough/cliffs/seed4/metrics.json": {
+   "rmse": 0.2145605159033496,
+   "rmse_away": 0.0297002687073699,
+   "worst": 1.5911653942755724
+  },
+  "outputs/combined-rough/hills/seed0/metrics.json": {
+   "rmse": 0.029697789869297317,
+   "rmse_away": 0.030570834167953635,
+   "worst": 0.0871151395924122
+  },
+  "outputs/combined-rough/hills/seed1/metrics.json": {
+   "rmse": 0.03187223218438174,
+   "rmse_away": 0.03278215156653439,
+   "worst": 0.09652138145016519
+  },
+  "outputs/combined-rough/hills/seed2/metrics.json": {
+   "rmse": 0.02438174462593532,
+   "rmse_away": 0.025257003582295632,
+   "worst": 0.06606806847840822
+  },
+  "outputs/combined-rough/hills/seed3/metrics.json": {
+   "rmse": 0.03156740997593296,
+   "rmse_away": 0.03376664262982528,
+   "worst": 0.07814536385826709
+  },
+  "outputs/combined-rough/hills/seed4/metrics.json": {
+   "rmse": 0.036713271526165187,
+   "rmse_away": 0.03736202779442257,
+   "worst": 0.1066890468369065
+  },
+  "outputs/combined/cliffs/seed0/metrics.json": {
+   "rmse": 0.2771249637179945,
+   "rmse_away": 0.04436891449479377,
+   "worst": 1.5977410930718676
+  },
+  "outputs/combined/cliffs/seed1/metrics.json": {
+   "rmse": 0.2510127470540673,
+   "rmse_away": 0.02282861783026182,
+   "worst": 1.6153085529741358
+  },
+  "outputs/combined/cliffs/seed2/metrics.json": {
+   "rmse": 0.27967076200880847,
+   "rmse_away": 0.03152151598250872,
+   "worst": 1.6204924551898572
+  },
+  "outputs/combined/cliffs/seed3/metrics.json": {
+   "rmse": 0.24818637819817693,
+   "rmse_away": 0.0293448933454779,
+   "worst": 1.5889434420346467
+  },
+  "outputs/combined/cliffs/seed4/metrics.json": {
+   "rmse": 0.2140606588256858,
+   "rmse_away": 0.02850306182660995,
+   "worst": 1.590280776843022
+  },
+  "outputs/combined/hills/seed0/metrics.json": {
+   "rmse": 0.02871058237598041,
+   "rmse_away": 0.0297001367032,
+   "worst": 0.08260340204711647
+  },
+  "outputs/combined/hills/seed1/metrics.json": {
+   "rmse": 0.029982397092197854,
+   "rmse_away": 0.031001229512222377,
+   "worst": 0.08771179537449672
+  },
+  "outputs/combined/hills/seed2/metrics.json": {
+   "rmse": 0.025870601357532788,
+   "rmse_away": 0.02613313264287052,
+   "worst": 0.08078052195769134
+  },
+  "outputs/combined/hills/seed3/metrics.json": {
+   "rmse": 0.03147495478284775,
+   "rmse_away": 0.03361361682607129,
+   "worst": 0.08370315139093087
+  },
+  "outputs/combined/hills/seed4/metrics.json": {
+   "rmse": 0.03322911519492452,
+   "rmse_away": 0.03364188187311608,
+   "worst": 0.09516098135710224
+  },
+  "outputs/gp-learned/cliffs/seed0/metrics.json": {
+   "rmse": 0.24911585403365566,
+   "rmse_away": 0.10912061199604703,
+   "worst": 1.1093035619295566
+  },
+  "outputs/gp-learned/cliffs/seed1/metrics.json": {
+   "rmse": 0.31893023342848525,
+   "rmse_away": 0.22807172479398782,
+   "worst": 1.2549783510846975
+  },
+  "outputs/gp-learned/cliffs/seed2/metrics.json": {
+   "rmse": 0.2787011690197771,
+   "rmse_away": 0.14258105732084303,
+   "worst": 1.2293554977086367
+  },
+  "outputs/gp-learned/cliffs/seed3/metrics.json": {
+   "rmse": 0.2955495073478603,
+   "rmse_away": 0.2012169540970616,
+   "worst": 1.1059403777511443
+  },
+  "outputs/gp-learned/cliffs/seed4/metrics.json": {
+   "rmse": 0.23318199336864062,
+   "rmse_away": 0.1571219350260601,
+   "worst": 0.8567320576898646
+  },
+  "outputs/gp-learned/hills/seed0/metrics.json": {
+   "rmse": 0.03899953977969445,
+   "rmse_away": 0.04043214732094127,
+   "worst": 0.11733420536453132
+  },
+  "outputs/gp-learned/hills/seed1/metrics.json": {
+   "rmse": 0.04617415926547644,
+   "rmse_away": 0.04739690882477362,
+   "worst": 0.15853888989125098
+  },
+  "outputs/gp-learned/hills/seed2/metrics.json": {
+   "rmse": 0.04685282825073397,
+   "rmse_away": 0.04687093715883795,
+   "worst": 0.1430657866658813
+  },
+  "outputs/gp-learned/hills/seed3/metrics.json": {
+   "rmse": 0.05129531336588355,
+   "rmse_away": 0.05434111312747182,
+   "worst": 0.19768917342316994
+  },
+  "outputs/gp-learned/hills/seed4/metrics.json": {
+   "rmse": 0.04483479765476223,
+   "rmse_away": 0.044962704696476445,
+   "worst": 0.12428232746379884
+  },
+  "outputs/gp-rough/cliffs/seed0/metrics.json": {
+   "rmse": 0.23307808493010576,
+   "rmse_away": 0.08433801028844905,
+   "worst": 1.0807768001619207
+  },
+  "outputs/gp-rough/cliffs/seed1/metrics.json": {
+   "rmse": 0.24758576242075533,
+   "rmse_away": 0.12571242441841138,
+   "worst": 1.0571519213589138
+  },
+  "outputs/gp-rough/cliffs/seed2/metrics.json": {
+   "rmse": 0.23908771743860618,
+   "rmse_away": 0.09298728317823045,
+   "worst": 1.1094453205474109
+  },
+  "outputs/gp-rough/cliffs/seed3/metrics.json": {
+   "rmse": 0.2114502572384835,
+   "rmse_away": 0.08225969588639928,
+   "worst": 0.9789448482426766
+  },
+  "outputs/gp-rough/cliffs/seed4/metrics.json": {
+   "rmse": 0.20329684324965294,
+   "rmse_away": 0.10886999601710427,
+   "worst": 0.8392340128386504
+  },
+  "outputs/gp-rough/hills/seed0/metrics.json": {
+   "rmse": 0.039697581459726836,
+   "rmse_away": 0.04127269795754429,
+   "worst": 0.10593628089561989
+  },
+  "outputs/gp-rough/hills/seed1/metrics.json": {
+   "rmse": 0.04899904984092018,
+   "rmse_away": 0.04996911604472035,
+   "worst": 0.16066774433131256
+  },
+  "outputs/gp-rough/hills/seed2/metrics.json": {
+   "rmse": 0.047166430754168924,
+   "rmse_away": 0.04685752783234364,
+   "worst": 0.1442765842992812
+  },
+  "outputs/gp-rough/hills/seed3/metrics.json": {
+   "rmse": 0.048916130232502235,
+   "rmse_away": 0.05168965251820565,
+   "worst": 0.1675764568611384
+  },
+  "outputs/gp-rough/hills/seed4/metrics.json": {
+   "rmse": 0.05103015736016092,
+   "rmse_away": 0.04956120186183656,
+   "worst": 0.13086145050519904
+  },
+  "outputs/gp-two-scales-n100/cliffs/seed0/metrics.json": {
+   "rmse": 0.2414161685608495,
+   "rmse_away": 0.12917057470478732,
+   "worst": 1.089180618364006
+  },
+  "outputs/gp-two-scales-n100/cliffs/seed1/metrics.json": {
+   "rmse": 0.3878845841390694,
+   "rmse_away": 0.2797034556928415,
+   "worst": 1.393395265705412
+  },
+  "outputs/gp-two-scales-n100/cliffs/seed2/metrics.json": {
+   "rmse": 0.2934584094904503,
+   "rmse_away": 0.14518750489166526,
+   "worst": 1.2859643469348203
+  },
+  "outputs/gp-two-scales-n100/cliffs/seed3/metrics.json": {
+   "rmse": 0.29579095111834497,
+   "rmse_away": 0.22707380062038868,
+   "worst": 1.048436295274102
+  },
+  "outputs/gp-two-scales-n100/cliffs/seed4/metrics.json": {
+   "rmse": 0.3376010279673505,
+   "rmse_away": 0.23124106117650492,
+   "worst": 1.3302344245895772
+  },
+  "outputs/gp-two-scales-n100/hills/seed0/metrics.json": {
+   "rmse": 0.03884364558800886,
+   "rmse_away": 0.03980405961017011,
+   "worst": 0.09074347848513056
+  },
+  "outputs/gp-two-scales-n100/hills/seed1/metrics.json": {
+   "rmse": 0.03860140581537914,
+   "rmse_away": 0.04014903862120932,
+   "worst": 0.11843830840548444
+  },
+  "outputs/gp-two-scales-n100/hills/seed2/metrics.json": {
+   "rmse": 0.04270403943176269,
+   "rmse_away": 0.04312725793300248,
+   "worst": 0.11511265778510972
+  },
+  "outputs/gp-two-scales-n100/hills/seed3/metrics.json": {
+   "rmse": 0.03445660103852819,
+   "rmse_away": 0.036391090742210905,
+   "worst": 0.10941981937166194
+  },
+  "outputs/gp-two-scales-n100/hills/seed4/metrics.json": {
+   "rmse": 0.03835397603767954,
+   "rmse_away": 0.04064956416721094,
+   "worst": 0.1315838772819729
+  },
+  "outputs/gp-two-scales-n150/cliffs/seed0/metrics.json": {
+   "rmse": 0.24006325730680933,
+   "rmse_away": 0.09422218405443915,
+   "worst": 1.0942655374317896
+  },
+  "outputs/gp-two-scales-n150/cliffs/seed1/metrics.json": {
+   "rmse": 0.31893023342848525,
+   "rmse_away": 0.22807172479398782,
+   "worst": 1.2549783510846975
+  },
+  "outputs/gp-two-scales-n150/cliffs/seed2/metrics.json": {
+   "rmse": 0.267872541149467,
+   "rmse_away": 0.1424630427825608,
+   "worst": 1.254343511095438
+  },
+  "outputs/gp-two-scales-n150/cliffs/seed3/metrics.json": {
+   "rmse": 0.26258511728918255,
+   "rmse_away": 0.1788943636940622,
+   "worst": 1.0780167974720607
+  },
+  "outputs/gp-two-scales-n150/cliffs/seed4/metrics.json": {
+   "rmse": 0.2648163703458545,
+   "rmse_away": 0.13208090593121993,
+   "worst": 1.2973532492169333
+  },
+  "outputs/gp-two-scales-n150/hills/seed0/metrics.json": {
+   "rmse": 0.02871058237598041,
+   "rmse_away": 0.0297001367032,
+   "worst": 0.08260340204711647
+  },
+  "outputs/gp-two-scales-n150/hills/seed1/metrics.json": {
+   "rmse": 0.029982397092197854,
+   "rmse_away": 0.031001229512222377,
+   "worst": 0.08771179537449672
+  },
+  "outputs/gp-two-scales-n150/hills/seed2/metrics.json": {
+   "rmse": 0.025870601357532788,
+   "rmse_away": 0.02613313264287052,
+   "worst": 0.08078052195769134
+  },
+  "outputs/gp-two-scales-n150/hills/seed3/metrics.json": {
+   "rmse": 0.03147495478284775,
+   "rmse_away": 0.03361361682607129,
+   "worst": 0.08370315139093087
+  },
+  "outputs/gp-two-scales-n150/hills/seed4/metrics.json": {
+   "rmse": 0.03322911519492452,
+   "rmse_away": 0.03364188187311608,
+   "worst": 0.09516098135710224
+  },
+  "outputs/gp-two-scales-n300/cliffs/seed0/metrics.json": {
+   "rmse": 0.23086192968796979,
+   "rmse_away": 0.12273564637404229,
+   "worst": 1.0943059893498397
+  },
+  "outputs/gp-two-scales-n300/cliffs/seed1/metrics.json": {
+   "rmse": 0.2649609067695758,
+   "rmse_away": 0.1919966285412513,
+   "worst": 1.0341355528764604
+  },
+  "outputs/gp-two-scales-n300/cliffs/seed2/metrics.json": {
+   "rmse": 0.19672275878008683,
+   "rmse_away": 0.0799849031851386,
+   "worst": 0.9982469642604764
+  },
+  "outputs/gp-two-scales-n300/cliffs/seed3/metrics.json": {
+   "rmse": 0.22242272986140116,
+   "rmse_away": 0.10061781656431203,
+   "worst": 1.0995910967098248
+  },
+  "outputs/gp-two-scales-n300/cliffs/seed4/metrics.json": {
+   "rmse": 0.23459629791254377,
+   "rmse_away": 0.14320373911545495,
+   "worst": 1.050675394511142
+  },
+  "outputs/gp-two-scales-n300/hills/seed0/metrics.json": {
+   "rmse": 0.01834763416000136,
+   "rmse_away": 0.018163299013084337,
+   "worst": 0.04462158398918855
+  },
+  "outputs/gp-two-scales-n300/hills/seed1/metrics.json": {
+   "rmse": 0.020791795915730014,
+   "rmse_away": 0.020673459195334722,
+   "worst": 0.05180081873898712
+  },
+  "outputs/gp-two-scales-n300/hills/seed2/metrics.json": {
+   "rmse": 0.018612253629933732,
+   "rmse_away": 0.018425145968217524,
+   "worst": 0.04646075596287394
+  },
+  "outputs/gp-two-scales-n300/hills/seed3/metrics.json": {
+   "rmse": 0.018207033880686008,
+   "rmse_away": 0.019090495978609432,
+   "worst": 0.05794542629607641
+  },
+  "outputs/gp-two-scales-n300/hills/seed4/metrics.json": {
+   "rmse": 0.021612845286622107,
+   "rmse_away": 0.021933916481373075,
+   "worst": 0.06259445501973897
+  },
+  "outputs/gp-two-scales-n50/cliffs/seed0/metrics.json": {
+   "rmse": 0.3419780343974193,
+   "rmse_away": 0.1955133438441918,
+   "worst": 1.333737864544921
+  },
+  "outputs/gp-two-scales-n50/cliffs/seed1/metrics.json": {
+   "rmse": 0.3034832565688261,
+   "rmse_away": 0.18921523419763656,
+   "worst": 1.165835801639422
+  },
+  "outputs/gp-two-scales-n50/cliffs/seed2/metrics.json": {
+   "rmse": 0.3996958484634253,
+   "rmse_away": 0.28287827421002826,
+   "worst": 1.486660470311357
+  },
+  "outputs/gp-two-scales-n50/cliffs/seed3/metrics.json": {
+   "rmse": 0.32094313422995263,
+   "rmse_away": 0.2251385312649549,
+   "worst": 1.2731712042764303
+  },
+  "outputs/gp-two-scales-n50/cliffs/seed4/metrics.json": {
+   "rmse": 0.29774582233478275,
+   "rmse_away": 0.22103156218964917,
+   "worst": 1.1080166168006162
+  },
+  "outputs/gp-two-scales-n50/hills/seed0/metrics.json": {
+   "rmse": 0.05224442993756835,
+   "rmse_away": 0.04958938196860421,
+   "worst": 0.1458861756692547
+  },
+  "outputs/gp-two-scales-n50/hills/seed1/metrics.json": {
+   "rmse": 0.04589443676757785,
+   "rmse_away": 0.04674458460343735,
+   "worst": 0.11367198394887167
+  },
+  "outputs/gp-two-scales-n50/hills/seed2/metrics.json": {
+   "rmse": 0.049469576169347405,
+   "rmse_away": 0.04947960650519444,
+   "worst": 0.14000458265261473
+  },
+  "outputs/gp-two-scales-n50/hills/seed3/metrics.json": {
+   "rmse": 0.05667155472779004,
+   "rmse_away": 0.05981544767397851,
+   "worst": 0.18282125498401755
+  },
+  "outputs/gp-two-scales-n50/hills/seed4/metrics.json": {
+   "rmse": 0.05590865310659265,
+   "rmse_away": 0.05847642038644941,
+   "worst": 0.14825738012392312
+  },
+  "outputs/gp-two-scales/cliffs/seed0/metrics.json": {
+   "rmse": 0.24006325730680933,
+   "rmse_away": 0.09422218405443915,
+   "worst": 1.0942655374317896
+  },
+  "outputs/gp-two-scales/cliffs/seed1/metrics.json": {
+   "rmse": 0.31893023342848525,
+   "rmse_away": 0.22807172479398782,
+   "worst": 1.2549783510846975
+  },
+  "outputs/gp-two-scales/cliffs/seed2/metrics.json": {
+   "rmse": 0.267872541149467,
+   "rmse_away": 0.1424630427825608,
+   "worst": 1.254343511095438
+  },
+  "outputs/gp-two-scales/cliffs/seed3/metrics.json": {
+   "rmse": 0.26258511728918255,
+   "rmse_away": 0.1788943636940622,
+   "worst": 1.0780167974720607
+  },
+  "outputs/gp-two-scales/cliffs/seed4/metrics.json": {
+   "rmse": 0.2648163703458545,
+   "rmse_away": 0.13208090593121993,
+   "worst": 1.2973532492169333
+  },
+  "outputs/gp-two-scales/hills/seed0/metrics.json": {
+   "rmse": 0.02871058237598041,
+   "rmse_away": 0.0297001367032,
+   "worst": 0.08260340204711647
+  },
+  "outputs/gp-two-scales/hills/seed1/metrics.json": {
+   "rmse": 0.029982397092197854,
+   "rmse_away": 0.031001229512222377,
+   "worst": 0.08771179537449672
+  },
+  "outputs/gp-two-scales/hills/seed2/metrics.json": {
+   "rmse": 0.025870601357532788,
+   "rmse_away": 0.02613313264287052,
+   "worst": 0.08078052195769134
+  },
+  "outputs/gp-two-scales/hills/seed3/metrics.json": {
+   "rmse": 0.03147495478284775,
+   "rmse_away": 0.03361361682607129,
+   "worst": 0.08370315139093087
+  },
+  "outputs/gp-two-scales/hills/seed4/metrics.json": {
+   "rmse": 0.03322911519492452,
+   "rmse_away": 0.03364188187311608,
+   "worst": 0.09516098135710224
+  },
+  "outputs/gp/cliffs/seed0/metrics.json": {
+   "rmse": 0.24058092538429846,
+   "rmse_away": 0.10634522787063068,
+   "worst": 1.027626421439905
+  },
+  "outputs/gp/cliffs/seed1/metrics.json": {
+   "rmse": 0.2568460724082001,
+   "rmse_away": 0.1581549106007482,
+   "worst": 1.1054426419268693
+  },
+  "outputs/gp/cliffs/seed2/metrics.json": {
+   "rmse": 0.24262954757819402,
+   "rmse_away": 0.1073094906031925,
+   "worst": 1.0342371120275586
+  },
+  "outputs/gp/cliffs/seed3/metrics.json": {
+   "rmse": 0.21762386662543648,
+   "rmse_away": 0.11926022565109667,
+   "worst": 0.8625365392185012
+  },
+  "outputs/gp/cliffs/seed4/metrics.json": {
+   "rmse": 0.21665826824517587,
+   "rmse_away": 0.11552795479424592,
+   "worst": 0.8587191719385607
+  },
+  "outputs/gp/hills/seed0/metrics.json": {
+   "rmse": 0.03794726485528289,
+   "rmse_away": 0.03919148769392367,
+   "worst": 0.10960516986325033
+  },
+  "outputs/gp/hills/seed1/metrics.json": {
+   "rmse": 0.038879669505067556,
+   "rmse_away": 0.040146084807115845,
+   "worst": 0.1427775535637162
+  },
+  "outputs/gp/hills/seed2/metrics.json": {
+   "rmse": 0.042809433279913864,
+   "rmse_away": 0.04239682602449097,
+   "worst": 0.138761216655624
+  },
+  "outputs/gp/hills/seed3/metrics.json": {
+   "rmse": 0.0455793722734709,
+   "rmse_away": 0.048422910805955115,
+   "worst": 0.16451539445256724
+  },
+  "outputs/gp/hills/seed4/metrics.json": {
+   "rmse": 0.040924844046639666,
+   "rmse_away": 0.041008590367215346,
+   "worst": 0.12098128165892219
+  },
+  "outputs/nearest-n100/cliffs/seed0/metrics.json": {
+   "rmse": 0.28449540596487066,
+   "rmse_away": 0.08125544834657428,
+   "worst": 1.6006690283707756
+  },
+  "outputs/nearest-n100/cliffs/seed1/metrics.json": {
+   "rmse": 0.29572329817454107,
+   "rmse_away": 0.07842320287248254,
+   "worst": 1.5830309885135232
+  },
+  "outputs/nearest-n100/cliffs/seed2/metrics.json": {
+   "rmse": 0.3475564625659387,
+   "rmse_away": 0.11692826388121079,
+   "worst": 1.6767724758384437
+  },
+  "outputs/nearest-n100/cliffs/seed3/metrics.json": {
+   "rmse": 0.2587173866660381,
+   "rmse_away": 0.07683289424647662,
+   "worst": 1.6074219685581412
+  },
+  "outputs/nearest-n100/cliffs/seed4/metrics.json": {
+   "rmse": 0.2224729004268944,
+   "rmse_away": 0.07359513481850681,
+   "worst": 1.5687605548708585
+  },
+  "outputs/nearest-n100/hills/seed0/metrics.json": {
+   "rmse": 0.12849108194498035,
+   "rmse_away": 0.11893974243578913,
+   "worst": 0.4161102341268519
+  },
+  "outputs/nearest-n100/hills/seed1/metrics.json": {
+   "rmse": 0.14214458370135674,
+   "rmse_away": 0.14483402189555752,
+   "worst": 0.4394029774227161
+  },
+  "outputs/nearest-n100/hills/seed2/metrics.json": {
+   "rmse": 0.1305173358713127,
+   "rmse_away": 0.13208447089929662,
+   "worst": 0.43146649302299644
+  },
+  "outputs/nearest-n100/hills/seed3/metrics.json": {
+   "rmse": 0.13542497509983814,
+   "rmse_away": 0.13979814192963616,
+   "worst": 0.5087144225068164
+  },
+  "outputs/nearest-n100/hills/seed4/metrics.json": {
+   "rmse": 0.12775930775916458,
+   "rmse_away": 0.12804327875449914,
+   "worst": 0.4293623890489157
+  },
+  "outputs/nearest-n150/cliffs/seed0/metrics.json": {
+   "rmse": 0.282302942004773,
+   "rmse_away": 0.0726000131579609,
+   "worst": 1.6115768526239138
+  },
+  "outputs/nearest-n150/cliffs/seed1/metrics.json": {
+   "rmse": 0.2572139189274952,
+   "rmse_away": 0.06412476140850082,
+   "worst": 1.636063860639261
+  },
+  "outputs/nearest-n150/cliffs/seed2/metrics.json": {
+   "rmse": 0.28719813111083836,
+   "rmse_away": 0.07470561953210669,
+   "worst": 1.6177688166077109
+  },
+  "outputs/nearest-n150/cliffs/seed3/metrics.json": {
+   "rmse": 0.25363091908496715,
+   "rmse_away": 0.06242581260195361,
+   "worst": 1.6095457188537639
+  },
+  "outputs/nearest-n150/cliffs/seed4/metrics.json": {
+   "rmse": 0.22062516305741026,
+   "rmse_away": 0.06792357643721815,
+   "worst": 1.588098606462066
+  },
+  "outputs/nearest-n150/hills/seed0/metrics.json": {
+   "rmse": 0.1046406078427359,
+   "rmse_away": 0.10109583502744546,
+   "worst": 0.3315681201004498
+  },
+  "outputs/nearest-n150/hills/seed1/metrics.json": {
+   "rmse": 0.10967537872001876,
+   "rmse_away": 0.11021651221414545,
+   "worst": 0.3511750010969091
+  },
+  "outputs/nearest-n150/hills/seed2/metrics.json": {
+   "rmse": 0.11774566348423968,
+   "rmse_away": 0.11788628495835304,
+   "worst": 0.388014664809508
+  },
+  "outputs/nearest-n150/hills/seed3/metrics.json": {
+   "rmse": 0.09694966207649405,
+   "rmse_away": 0.09871628841629672,
+   "worst": 0.31651356366751965
+  },
+  "outputs/nearest-n150/hills/seed4/metrics.json": {
+   "rmse": 0.11051954292274838,
+   "rmse_away": 0.10929298759777542,
+   "worst": 0.3378246450359227
+  },
+  "outputs/nearest-n300/cliffs/seed0/metrics.json": {
+   "rmse": 0.2283704228890322,
+   "rmse_away": 0.05492033114794793,
+   "worst": 1.6042242918488454
+  },
+  "outputs/nearest-n300/cliffs/seed1/metrics.json": {
+   "rmse": 0.2372316953784547,
+   "rmse_away": 0.060195347187439255,
+   "worst": 1.6129374713865534
+  },
+  "outputs/nearest-n300/cliffs/seed2/metrics.json": {
+   "rmse": 0.26132176282227537,
+   "rmse_away": 0.06410407017331946,
+   "worst": 1.6462556987398533
+  },
+  "outputs/nearest-n300/cliffs/seed3/metrics.json": {
+   "rmse": 0.2326771699436706,
+   "rmse_away": 0.060148223815606756,
+   "worst": 1.6050898122389792
+  },
+  "outputs/nearest-n300/cliffs/seed4/metrics.json": {
+   "rmse": 0.2471287006393215,
+   "rmse_away": 0.0578432527406169,
+   "worst": 1.590494577260165
+  },
+  "outputs/nearest-n300/hills/seed0/metrics.json": {
+   "rmse": 0.0845755001184128,
+   "rmse_away": 0.08282964539806187,
+   "worst": 0.28683467182878736
+  },
+  "outputs/nearest-n300/hills/seed1/metrics.json": {
+   "rmse": 0.08137909896194559,
+   "rmse_away": 0.08299635658018094,
+   "worst": 0.23201685477502323
+  },
+  "outputs/nearest-n300/hills/seed2/metrics.json": {
+   "rmse": 0.08807759835407938,
+   "rmse_away": 0.0869011372013389,
+   "worst": 0.26727188516734984
+  },
+  "outputs/nearest-n300/hills/seed3/metrics.json": {
+   "rmse": 0.08160249279524706,
+   "rmse_away": 0.08411462196820396,
+   "worst": 0.24971999727031108
+  },
+  "outputs/nearest-n300/hills/seed4/metrics.json": {
+   "rmse": 0.0877617483472178,
+   "rmse_away": 0.08569659930738724,
+   "worst": 0.2675428558557749
+  },
+  "outputs/nearest-n50/cliffs/seed0/metrics.json": {
+   "rmse": 0.4254734572555871,
+   "rmse_away": 0.19704752033081313,
+   "worst": 1.680620525550976
+  },
+  "outputs/nearest-n50/cliffs/seed1/metrics.json": {
+   "rmse": 0.2762168823496465,
+   "rmse_away": 0.08659489551622257,
+   "worst": 1.636956459607424
+  },
+  "outputs/nearest-n50/cliffs/seed2/metrics.json": {
+   "rmse": 0.36253173450496384,
+   "rmse_away": 0.18246101695571332,
+   "worst": 1.6345099459421777
+  },
+  "outputs/nearest-n50/cliffs/seed3/metrics.json": {
+   "rmse": 0.3243149228878991,
+   "rmse_away": 0.11516929590844442,
+   "worst": 1.644058348655919
+  },
+  "outputs/nearest-n50/cliffs/seed4/metrics.json": {
+   "rmse": 0.26727066381057035,
+   "rmse_away": 0.08741814784942323,
+   "worst": 1.6321442329822693
+  },
+  "outputs/nearest-n50/hills/seed0/metrics.json": {
+   "rmse": 0.16250842199907825,
+   "rmse_away": 0.16013692523949494,
+   "worst": 0.49031816239644
+  },
+  "outputs/nearest-n50/hills/seed1/metrics.json": {
+   "rmse": 0.1642483938169316,
+   "rmse_away": 0.16676559715701972,
+   "worst": 0.44347050450251474
+  },
+  "outputs/nearest-n50/hills/seed2/metrics.json": {
+   "rmse": 0.17038682494628535,
+   "rmse_away": 0.17016563550690536,
+   "worst": 0.5878590175016236
+  },
+  "outputs/nearest-n50/hills/seed3/metrics.json": {
+   "rmse": 0.19626420682205306,
+   "rmse_away": 0.20053608343194895,
+   "worst": 0.7385299640321437
+  },
+  "outputs/nearest-n50/hills/seed4/metrics.json": {
+   "rmse": 0.16420328419533345,
+   "rmse_away": 0.16733892069236042,
+   "worst": 0.5739630958255388
+  },
+  "outputs/nearest/cliffs/seed0/metrics.json": {
+   "rmse": 0.282302942004773,
+   "rmse_away": 0.0726000131579609,
+   "worst": 1.6115768526239138
+  },
+  "outputs/nearest/cliffs/seed1/metrics.json": {
+   "rmse": 0.2572139189274952,
+   "rmse_away": 0.06412476140850082,
+   "worst": 1.636063860639261
+  },
+  "outputs/nearest/cliffs/seed2/metrics.json": {
+   "rmse": 0.28719813111083836,
+   "rmse_away": 0.07470561953210669,
+   "worst": 1.6177688166077109
+  },
+  "outputs/nearest/cliffs/seed3/metrics.json": {
+   "rmse": 0.25363091908496715,
+   "rmse_away": 0.06242581260195361,
+   "worst": 1.6095457188537639
+  },
+  "outputs/nearest/cliffs/seed4/metrics.json": {
+   "rmse": 0.22062516305741026,
+   "rmse_away": 0.06792357643721815,
+   "worst": 1.588098606462066
+  },
+  "outputs/nearest/hills/seed0/metrics.json": {
+   "rmse": 0.1046406078427359,
+   "rmse_away": 0.10109583502744546,
+   "worst": 0.3315681201004498
+  },
+  "outputs/nearest/hills/seed1/metrics.json": {
+   "rmse": 0.10967537872001876,
+   "rmse_away": 0.11021651221414545,
+   "worst": 0.3511750010969091
+  },
+  "outputs/nearest/hills/seed2/metrics.json": {
+   "rmse": 0.11774566348423968,
+   "rmse_away": 0.11788628495835304,
+   "worst": 0.388014664809508
+  },
+  "outputs/nearest/hills/seed3/metrics.json": {
+   "rmse": 0.09694966207649405,
+   "rmse_away": 0.09871628841629672,
+   "worst": 0.31651356366751965
+  },
+  "outputs/nearest/hills/seed4/metrics.json": {
+   "rmse": 0.11051954292274838,
+   "rmse_away": 0.10929298759777542,
+   "worst": 0.3378246450359227
+  },
+  "outputs/one-scale/cliffs/seed0/metrics.json": {
+   "rmse": 0.25600059485202226,
+   "rmse_away": 0.031340139532309984,
+   "worst": 1.5964128823838062
+  },
+  "outputs/one-scale/cliffs/seed1/metrics.json": {
+   "rmse": 0.2513871480113788,
+   "rmse_away": 0.029572913286304833,
+   "worst": 1.6306113456877114
+  },
+  "outputs/one-scale/cliffs/seed2/metrics.json": {
+   "rmse": 0.252922583774431,
+   "rmse_away": 0.032993951529153416,
+   "worst": 1.6122428084980778
+  },
+  "outputs/one-scale/cliffs/seed3/metrics.json": {
+   "rmse": 0.2263285498724818,
+   "rmse_away": 0.03612957280343263,
+   "worst": 1.5981686389018552
+  },
+  "outputs/one-scale/cliffs/seed4/metrics.json": {
+   "rmse": 0.199626204028258,
+   "rmse_away": 0.07014834486537405,
+   "worst": 1.57630023162099
+  },
+  "outputs/one-scale/hills/seed0/metrics.json": {
+   "rmse": 0.03899953977969445,
+   "rmse_away": 0.04043214732094127,
+   "worst": 0.11733420536453132
+  },
+  "outputs/one-scale/hills/seed1/metrics.json": {
+   "rmse": 0.04617415926547644,
+   "rmse_away": 0.04739690882477362,
+   "worst": 0.15853888989125098
+  },
+  "outputs/one-scale/hills/seed2/metrics.json": {
+   "rmse": 0.04685282825073397,
+   "rmse_away": 0.04687093715883795,
+   "worst": 0.1430657866658813
+  },
+  "outputs/one-scale/hills/seed3/metrics.json": {
+   "rmse": 0.05129531336588355,
+   "rmse_away": 0.05434111312747182,
+   "worst": 0.19768917342316994
+  },
+  "outputs/one-scale/hills/seed4/metrics.json": {
+   "rmse": 0.04483479765476223,
+   "rmse_away": 0.044962704696476445,
+   "worst": 0.12428232746379884
+  },
+  "outputs/smooth-border-n100/cliffs/seed0/metrics.json": {
+   "rmse": 0.23346268940015943,
+   "rmse_away": 0.03773438330347016,
+   "worst": 1.571913972135941
+  },
+  "outputs/smooth-border-n100/cliffs/seed1/metrics.json": {
+   "rmse": 0.35027742124145944,
+   "rmse_away": 0.2007411410901115,
+   "worst": 1.644533354892114
+  },
+  "outputs/smooth-border-n100/cliffs/seed2/metrics.json": {
+   "rmse": 0.3247682693203981,
+   "rmse_away": 0.0606031453694569,
+   "worst": 1.6625848192768957
+  },
+  "outputs/smooth-border-n100/cliffs/seed3/metrics.json": {
+   "rmse": 0.22186308697546409,
+   "rmse_away": 0.034120000379443884,
+   "worst": 1.5791676873013005
+  },
+  "outputs/smooth-border-n100/cliffs/seed4/metrics.json": {
+   "rmse": 0.1886157668869555,
+   "rmse_away": 0.06478684400292777,
+   "worst": 1.589675973127572
+  },
+  "outputs/smooth-border-n100/hills/seed0/metrics.json": {
+   "rmse": 0.03884364558800886,
+   "rmse_away": 0.03980405961017011,
+   "worst": 0.09074347848513056
+  },
+  "outputs/smooth-border-n100/hills/seed1/metrics.json": {
+   "rmse": 0.03860140581537914,
+   "rmse_away": 0.04014903862120932,
+   "worst": 0.11843830840548444
+  },
+  "outputs/smooth-border-n100/hills/seed2/metrics.json": {
+   "rmse": 0.04270403943176269,
+   "rmse_away": 0.04312725793300248,
+   "worst": 0.11511265778510972
+  },
+  "outputs/smooth-border-n100/hills/seed3/metrics.json": {
+   "rmse": 0.03445660103852819,
+   "rmse_away": 0.036391090742210905,
+   "worst": 0.10941981937166194
+  },
+  "outputs/smooth-border-n100/hills/seed4/metrics.json": {
+   "rmse": 0.03835397603767954,
+   "rmse_away": 0.04064956416721094,
+   "worst": 0.1315838772819729
+  },
+  "outputs/smooth-border-n150/cliffs/seed0/metrics.json": {
+   "rmse": 0.2543684329433408,
+   "rmse_away": 0.026214091443117708,
+   "worst": 1.5908480011919168
+  },
+  "outputs/smooth-border-n150/cliffs/seed1/metrics.json": {
+   "rmse": 0.2513538684095547,
+   "rmse_away": 0.02282861783026182,
+   "worst": 1.6211053193491134
+  },
+  "outputs/smooth-border-n150/cliffs/seed2/metrics.json": {
+   "rmse": 0.2524156537834397,
+   "rmse_away": 0.022700724791906542,
+   "worst": 1.6097175104033699
+  },
+  "outputs/smooth-border-n150/cliffs/seed3/metrics.json": {
+   "rmse": 0.2252776503342423,
+   "rmse_away": 0.0293448933454779,
+   "worst": 1.5860586193551887
+  },
+  "outputs/smooth-border-n150/cliffs/seed4/metrics.json": {
+   "rmse": 0.1982077523952981,
+   "rmse_away": 0.07052226471791385,
+   "worst": 1.589996720961215
+  },
+  "outputs/smooth-border-n150/hills/seed0/metrics.json": {
+   "rmse": 0.02871058237598041,
+   "rmse_away": 0.0297001367032,
+   "worst": 0.08260340204711647
+  },
+  "outputs/smooth-border-n150/hills/seed1/metrics.json": {
+   "rmse": 0.029982397092197854,
+   "rmse_away": 0.031001229512222377,
+   "worst": 0.08771179537449672
+  },
+  "outputs/smooth-border-n150/hills/seed2/metrics.json": {
+   "rmse": 0.025870601357532788,
+   "rmse_away": 0.02613313264287052,
+   "worst": 0.08078052195769134
+  },
+  "outputs/smooth-border-n150/hills/seed3/metrics.json": {
+   "rmse": 0.03147495478284775,
+   "rmse_away": 0.03361361682607129,
+   "worst": 0.08370315139093087
+  },
+  "outputs/smooth-border-n150/hills/seed4/metrics.json": {
+   "rmse": 0.03322911519492452,
+   "rmse_away": 0.03364188187311608,
+   "worst": 0.09516098135710224
+  },
+  "outputs/smooth-border-n300/cliffs/seed0/metrics.json": {
+   "rmse": 0.2033183255407594,
+   "rmse_away": 0.016230860386829478,
+   "worst": 1.5706145628329153
+  },
+  "outputs/smooth-border-n300/cliffs/seed1/metrics.json": {
+   "rmse": 0.2126482215132877,
+   "rmse_away": 0.09976854866870025,
+   "worst": 1.602620539401804
+  },
+  "outputs/smooth-border-n300/cliffs/seed2/metrics.json": {
+   "rmse": 0.2451045676940549,
+   "rmse_away": 0.01565608573533032,
+   "worst": 1.621835020001596
+  },
+  "outputs/smooth-border-n300/cliffs/seed3/metrics.json": {
+   "rmse": 0.2072034988817446,
+   "rmse_away": 0.016857561589312457,
+   "worst": 1.6091675344532979
+  },
+  "outputs/smooth-border-n300/cliffs/seed4/metrics.json": {
+   "rmse": 0.19116531783977225,
+   "rmse_away": 0.02054711110397589,
+   "worst": 1.5466830041237383
+  },
+  "outputs/smooth-border-n300/hills/seed0/metrics.json": {
+   "rmse": 0.01834763416000136,
+   "rmse_away": 0.018163299013084337,
+   "worst": 0.04462158398918855
+  },
+  "outputs/smooth-border-n300/hills/seed1/metrics.json": {
+   "rmse": 0.020791795915730014,
+   "rmse_away": 0.020673459195334722,
+   "worst": 0.05180081873898712
+  },
+  "outputs/smooth-border-n300/hills/seed2/metrics.json": {
+   "rmse": 0.018612253629933732,
+   "rmse_away": 0.018425145968217524,
+   "worst": 0.04646075596287394
+  },
+  "outputs/smooth-border-n300/hills/seed3/metrics.json": {
+   "rmse": 0.018207033880686008,
+   "rmse_away": 0.019090495978609432,
+   "worst": 0.05794542629607641
+  },
+  "outputs/smooth-border-n300/hills/seed4/metrics.json": {
+   "rmse": 0.021612845286622107,
+   "rmse_away": 0.021933916481373075,
+   "worst": 0.06259445501973897
+  },
+  "outputs/smooth-border-n50/cliffs/seed0/metrics.json": {
+   "rmse": 0.4196632907825644,
+   "rmse_away": 0.19194587583022116,
+   "worst": 1.6827727381217308
+  },
+  "outputs/smooth-border-n50/cliffs/seed1/metrics.json": {
+   "rmse": 0.27051107790870893,
+   "rmse_away": 0.08209391938251732,
+   "worst": 1.6198600241843815
+  },
+  "outputs/smooth-border-n50/cliffs/seed2/metrics.json": {
+   "rmse": 0.31059366377431546,
+   "rmse_away": 0.11263908779024068,
+   "worst": 1.6582533609492003
+  },
+  "outputs/smooth-border-n50/cliffs/seed3/metrics.json": {
+   "rmse": 0.27827602057882544,
+   "rmse_away": 0.04798670810121148,
+   "worst": 1.6056884909155098
+  },
+  "outputs/smooth-border-n50/cliffs/seed4/metrics.json": {
+   "rmse": 0.25909816844442035,
+   "rmse_away": 0.05947759239397946,
+   "worst": 1.6137303090079338
+  },
+  "outputs/smooth-border-n50/hills/seed0/metrics.json": {
+   "rmse": 0.05224442993756835,
+   "rmse_away": 0.04958938196860421,
+   "worst": 0.1458861756692547
+  },
+  "outputs/smooth-border-n50/hills/seed1/metrics.json": {
+   "rmse": 0.04589443676757785,
+   "rmse_away": 0.04674458460343735,
+   "worst": 0.11367198394887167
+  },
+  "outputs/smooth-border-n50/hills/seed2/metrics.json": {
+   "rmse": 0.049469576169347405,
+   "rmse_away": 0.04947960650519444,
+   "worst": 0.14000458265261473
+  },
+  "outputs/smooth-border-n50/hills/seed3/metrics.json": {
+   "rmse": 0.05667155472779004,
+   "rmse_away": 0.05981544767397851,
+   "worst": 0.18282125498401755
+  },
+  "outputs/smooth-border-n50/hills/seed4/metrics.json": {
+   "rmse": 0.05590865310659265,
+   "rmse_away": 0.05847642038644941,
+   "worst": 0.14825738012392312
+  },
+  "outputs/smooth-border/cliffs/seed0/metrics.json": {
+   "rmse": 0.2543684329433408,
+   "rmse_away": 0.026214091443117708,
+   "worst": 1.5908480011919168
+  },
+  "outputs/smooth-border/cliffs/seed1/metrics.json": {
+   "rmse": 0.2513538684095547,
+   "rmse_away": 0.02282861783026182,
+   "worst": 1.6211053193491134
+  },
+  "outputs/smooth-border/cliffs/seed2/metrics.json": {
+   "rmse": 0.2524156537834397,
+   "rmse_away": 0.022700724791906542,
+   "worst": 1.6097175104033699
+  },
+  "outputs/smooth-border/cliffs/seed3/metrics.json": {
+   "rmse": 0.2252776503342423,
+   "rmse_away": 0.0293448933454779,
+   "worst": 1.5860586193551887
+  },
+  "outputs/smooth-border/cliffs/seed4/metrics.json": {
+   "rmse": 0.1982077523952981,
+   "rmse_away": 0.07052226471791385,
+   "worst": 1.589996720961215
+  },
+  "outputs/smooth-border/hills/seed0/metrics.json": {
+   "rmse": 0.02871058237598041,
+   "rmse_away": 0.0297001367032,
+   "worst": 0.08260340204711647
+  },
+  "outputs/smooth-border/hills/seed1/metrics.json": {
+   "rmse": 0.029982397092197854,
+   "rmse_away": 0.031001229512222377,
+   "worst": 0.08771179537449672
+  },
+  "outputs/smooth-border/hills/seed2/metrics.json": {
+   "rmse": 0.025870601357532788,
+   "rmse_away": 0.02613313264287052,
+   "worst": 0.08078052195769134
+  },
+  "outputs/smooth-border/hills/seed3/metrics.json": {
+   "rmse": 0.03147495478284775,
+   "rmse_away": 0.03361361682607129,
+   "worst": 0.08370315139093087
+  },
+  "outputs/smooth-border/hills/seed4/metrics.json": {
+   "rmse": 0.03322911519492452,
+   "rmse_away": 0.03364188187311608,
+   "worst": 0.09516098135710224
+  },
+  "outputs/split-height/cliffs/seed0/metrics.json": {
+   "rmse": 0.27918373916744005,
+   "rmse_away": 0.046360359480052044,
+   "worst": 1.608968544374819
+  },
+  "outputs/split-height/cliffs/seed1/metrics.json": {
+   "rmse": 0.24972182921191963,
+   "rmse_away": 0.026079301022230602,
+   "worst": 1.6130462704182014
+  },
+  "outputs/split-height/cliffs/seed2/metrics.json": {
+   "rmse": 0.28012051810575933,
+   "rmse_away": 0.036951398888857165,
+   "worst": 1.6250124957957943
+  },
+  "outputs/split-height/cliffs/seed3/metrics.json": {
+   "rmse": 0.24949580760669396,
+   "rmse_away": 0.03354579517296471,
+   "worst": 1.606434315709653
+  },
+  "outputs/split-height/cliffs/seed4/metrics.json": {
+   "rmse": 0.21555387556112293,
+   "rmse_away": 0.03183671554277996,
+   "worst": 1.586350222957645
+  },
+  "outputs/split-height/hills/seed0/metrics.json": {
+   "rmse": 0.06963020993133252,
+   "rmse_away": 0.0669657648900271,
+   "worst": 0.2635830641006794
+  },
+  "outputs/split-height/hills/seed1/metrics.json": {
+   "rmse": 0.0670692227930856,
+   "rmse_away": 0.0652461364629747,
+   "worst": 0.2227723460358294
+  },
+  "outputs/split-height/hills/seed2/metrics.json": {
+   "rmse": 0.08299037012819695,
+   "rmse_away": 0.0816680779554147,
+   "worst": 0.3220295569674731
+  },
+  "outputs/split-height/hills/seed3/metrics.json": {
+   "rmse": 0.06629318751009598,
+   "rmse_away": 0.06888430514913488,
+   "worst": 0.24106870412423262
+  },
+  "outputs/split-height/hills/seed4/metrics.json": {
+   "rmse": 0.07905378896573988,
+   "rmse_away": 0.07466096582239728,
+   "worst": 0.2873755501121082
+  },
+  "outputs/split-jumps/cliffs/seed0/metrics.json": {
+   "rmse": 0.27918373916744005,
+   "rmse_away": 0.046360359480052044,
+   "worst": 1.608968544374819
+  },
+  "outputs/split-jumps/cliffs/seed1/metrics.json": {
+   "rmse": 0.24972182921191963,
+   "rmse_away": 0.026079301022230602,
+   "worst": 1.6130462704182014
+  },
+  "outputs/split-jumps/cliffs/seed2/metrics.json": {
+   "rmse": 0.28012051810575933,
+   "rmse_away": 0.036951398888857165,
+   "worst": 1.6250124957957943
+  },
+  "outputs/split-jumps/cliffs/seed3/metrics.json": {
+   "rmse": 0.24949580760669396,
+   "rmse_away": 0.03354579517296471,
+   "worst": 1.606434315709653
+  },
+  "outputs/split-jumps/cliffs/seed4/metrics.json": {
+   "rmse": 0.21555387556112293,
+   "rmse_away": 0.03183671554277996,
+   "worst": 1.586350222957645
+  },
+  "outputs/split-jumps/hills/seed0/metrics.json": {
+   "rmse": 0.03794726485528289,
+   "rmse_away": 0.03919148769392367,
+   "worst": 0.10960516986325033
+  },
+  "outputs/split-jumps/hills/seed1/metrics.json": {
+   "rmse": 0.038879669505067556,
+   "rmse_away": 0.040146084807115845,
+   "worst": 0.1427775535637162
+  },
+  "outputs/split-jumps/hills/seed2/metrics.json": {
+   "rmse": 0.042809433279913864,
+   "rmse_away": 0.04239682602449097,
+   "worst": 0.138761216655624
+  },
+  "outputs/split-jumps/hills/seed3/metrics.json": {
+   "rmse": 0.0455793722734709,
+   "rmse_away": 0.048422910805955115,
+   "worst": 0.16451539445256724
+  },
+  "outputs/split-jumps/hills/seed4/metrics.json": {
+   "rmse": 0.040924844046639666,
+   "rmse_away": 0.041008590367215346,
+   "worst": 0.12098128165892219
+  },
+  "outputs/true-regions/cliffs/seed0/metrics.json": {
+   "rmse": 0.03008174061718906,
+   "rmse_away": 0.026214091443117708,
+   "worst": 0.08368963764450169
+  },
+  "outputs/true-regions/cliffs/seed1/metrics.json": {
+   "rmse": 0.02420477822509966,
+   "rmse_away": 0.02282861783026182,
+   "worst": 0.07601707746546524
+  },
+  "outputs/true-regions/cliffs/seed2/metrics.json": {
+   "rmse": 0.02447647440246064,
+   "rmse_away": 0.022700724791906542,
+   "worst": 0.06609704834606021
+  },
+  "outputs/true-regions/cliffs/seed3/metrics.json": {
+   "rmse": 0.02863817356516505,
+   "rmse_away": 0.0293448933454779,
+   "worst": 0.06789133847870137
+  },
+  "outputs/true-regions/cliffs/seed4/metrics.json": {
+   "rmse": 0.03211014577644274,
+   "rmse_away": 0.02850306182660995,
+   "worst": 0.0946110508863065
+  },
+  "outputs/true-regions/hills/seed0/metrics.json": {
+   "rmse": 0.02871058237598041,
+   "rmse_away": 0.0297001367032,
+   "worst": 0.08260340204711647
+  },
+  "outputs/true-regions/hills/seed1/metrics.json": {
+   "rmse": 0.029982397092197854,
+   "rmse_away": 0.031001229512222377,
+   "worst": 0.08771179537449672
+  },
+  "outputs/true-regions/hills/seed2/metrics.json": {
+   "rmse": 0.025870601357532788,
+   "rmse_away": 0.02613313264287052,
+   "worst": 0.08078052195769134
+  },
+  "outputs/true-regions/hills/seed3/metrics.json": {
+   "rmse": 0.03147495478284775,
+   "rmse_away": 0.03361361682607129,
+   "worst": 0.08370315139093087
+  },
+  "outputs/true-regions/hills/seed4/metrics.json": {
+   "rmse": 0.03322911519492452,
+   "rmse_away": 0.03364188187311608,
+   "worst": 0.09516098135710224
+  },
+  "outputs/weighted/cliffs/seed0/metrics.json": {
+   "rmse": 0.2322507111071051,
+   "rmse_away": 0.07477575749721235,
+   "worst": 1.1264467874908677
+  },
+  "outputs/weighted/cliffs/seed1/metrics.json": {
+   "rmse": 0.22308996336963152,
+   "rmse_away": 0.09093893027385225,
+   "worst": 1.0315813794667916
+  },
+  "outputs/weighted/cliffs/seed2/metrics.json": {
+   "rmse": 0.24359892412802228,
+   "rmse_away": 0.07654476923031313,
+   "worst": 1.2459901562524056
+  },
+  "outputs/weighted/cliffs/seed3/metrics.json": {
+   "rmse": 0.21348783180512718,
+   "rmse_away": 0.08654959820455331,
+   "worst": 1.09402729290647
+  },
+  "outputs/weighted/cliffs/seed4/metrics.json": {
+   "rmse": 0.21429609882795936,
+   "rmse_away": 0.09582573353558813,
+   "worst": 0.9958218990760703
+  },
+  "outputs/weighted/hills/seed0/metrics.json": {
+   "rmse": 0.08936278352815621,
+   "rmse_away": 0.08846030778964414,
+   "worst": 0.2342895841292469
+  },
+  "outputs/weighted/hills/seed1/metrics.json": {
+   "rmse": 0.1058218839316913,
+   "rmse_away": 0.1085161815970477,
+   "worst": 0.3729493594940418
+  },
+  "outputs/weighted/hills/seed2/metrics.json": {
+   "rmse": 0.08423703613767,
+   "rmse_away": 0.08547436323282354,
+   "worst": 0.21960592424055883
+  },
+  "outputs/weighted/hills/seed3/metrics.json": {
+   "rmse": 0.08081565871385879,
+   "rmse_away": 0.08394204357254169,
+   "worst": 0.22635317687371706
+  },
+  "outputs/weighted/hills/seed4/metrics.json": {
+   "rmse": 0.09944193612326532,
+   "rmse_away": 0.09347391320898227,
+   "worst": 0.29607750355566204
+  }
+ }
+}

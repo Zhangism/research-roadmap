@@ -1,0 +1,28 @@
+[[issues]]
+id = "edge-strip"
+title = "The cliff edge is in the wrong place"
+state = "investigating"
+symptom = "The worst 1% of the cliff map is off by 1.6 m, exactly the height of the jump. Everywhere else the map is accurate."
+guess = "Between two samples on opposite sides nothing says where the edge runs, so points there are given to the wrong side."
+next = "Spend some of the samples along the edge and compare."
+versions = ["smooth-border", "edge-samples"]
+found = 2026-12-09
+
+[[issues]]
+id = "threshold"
+title = "The jump height is set by hand"
+state = "open"
+symptom = "A cliff lower than the chosen 0.9 m would not be split, and very steep ground could be."
+next = "Repeat the cliffs with a lower and a higher jump."
+versions = ["split-jumps"]
+found = 2026-12-10
+
+[[issues]]
+id = "ripples"
+title = "The surface ripples near the cliff"
+symptom = "With a Gaussian process the ground on both sides of the cliff turns wavy, and learned scales make it worse."
+guess = "One smooth surface has to explain the jump, and it can only do that by bending everywhere around it."
+versions = ["gp", "gp-learned", "gp-two-scales", "split-jumps"]
+found = 2026-12-02
+resolved = 2026-12-08
+fix = "Splitting the samples at jumps, so that no surface has to cross the cliff."

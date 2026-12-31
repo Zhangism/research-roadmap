@@ -1,0 +1,215 @@
+title = "Terrain from sparse samples"
+question = "How well can a height map be rebuilt from 150 noisy point samples, with and without a cliff?"
+language = "en"
+baseline = "nearest"
+current = "smooth-border"
+
+[readings]
+path = "outputs/{run}/{condition}/seed*/metrics.json"
+repeats = 5
+
+[[conditions]]
+id = "hills"
+label = "Hills"
+about = "Smooth terrain that varies faster from west to east than from south to north."
+
+[[conditions]]
+id = "cliffs"
+label = "Cliffs"
+about = "Lower hills with a plateau to the north. The edge of the plateau is a jump of 1.6 m."
+
+[[metrics]]
+key = "rmse"
+label = "RMSE"
+unit = "m"
+better = "lower"
+digits = 3
+headline = true
+about = "Root mean square height error over the whole map."
+
+[[metrics]]
+key = "rmse_away"
+label = "RMSE away from the edge"
+unit = "m"
+better = "lower"
+digits = 3
+headline = true
+about = "The same error without the strip within 0.08 of the cliff line."
+
+[[metrics]]
+key = "worst"
+label = "Worst 1%"
+unit = "m"
+better = "lower"
+digits = 2
+about = "The 99th percentile of the absolute height error."
+
+[[versions]]
+id = "nearest"
+adds = ["Nearest sample"]
+date = 2026-12-01
+idea = "Copy the height of the closest sample. The simplest method to compare with."
+media = [{ file = "research/media/{condition}-nearest.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "weighted"
+from = ["nearest"]
+adds = ["Distance weighting"]
+status = "shelved"
+date = 2026-12-01
+idea = "Average all samples, with weights that fall with distance."
+criterion = "Adopt if no other simple method does better."
+finding = "A clear gain over the nearest sample, but a Gaussian process has less than half its error on the hills."
+note = "Good enough where a Gaussian process is too slow."
+media = [{ file = "research/media/{condition}-weighted.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "gp"
+from = ["nearest"]
+adds = ["Gaussian process"]
+status = "adopted"
+date = 2026-12-02
+idea = "Treat the terrain as one smooth random surface and take its most likely shape."
+criterion = "Adopt if the error over the whole map drops under one condition and does not rise under the other."
+finding = "Less than half the error on the hills, no clear change over the whole cliff map. Away from the cliff the surface ripples and gets worse than the nearest sample."
+note = "The rippling is accepted for now and followed up as an issue."
+media = [{ file = "research/media/{condition}-gp.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "gp-rough"
+from = ["gp"]
+adds = ["Rougher kernel"]
+status = "shelved"
+date = 2026-12-03
+idea = "A kernel that allows sharper bends should ripple less near the cliff."
+criterion = "Adopt if the cliffs improve and the hills stay the same."
+finding = "Less rippling on the cliffs, paid for with a higher error on the hills."
+note = "Worth another try once no surface has to cross the cliff."
+media = [{ file = "research/media/{condition}-gp-rough.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "gp-learned"
+from = ["gp"]
+adds = ["Learned length scale"]
+status = "rejected"
+date = 2026-12-03
+idea = "Let the samples choose how fast the terrain varies, instead of fixing it by hand."
+criterion = "Adopt if either condition improves and neither gets worse."
+finding = "Worse everywhere. The jump pushes the learned scale down, and the whole cliff map turns bumpy."
+media = [{ file = "research/media/{condition}-gp-learned.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "gp-two-scales"
+from = ["gp"]
+adds = ["Separate scales for x and y"]
+status = "adopted"
+date = 2026-12-05
+idea = "The hills vary faster from west to east, so learn one length scale per direction."
+criterion = "Adopt if the hills improve. The cliffs are left to the other line of work."
+finding = "The best result on the hills. The cliffs get worse, for the same reason as with one learned scale."
+note = "The loss on the cliffs is accepted because the other line of work deals with them."
+media = [{ file = "research/media/{condition}-gp-two-scales.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "split-height"
+from = ["gp"]
+adds = ["Split by height"]
+status = "rejected"
+date = 2026-12-04
+idea = "Sort the samples into two groups by height and fit each group on its own, so that no surface has to bridge the jump."
+criterion = "Adopt if the cliffs improve and the hills stay the same."
+finding = "The ripples on the cliffs are gone. The hills are cut in two as well, and their error almost doubles."
+media = [{ file = "research/media/{condition}-split-height.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "split-jumps"
+from = ["split-height"]
+adds = ["Split at jumps"]
+removes = ["Split by height"]
+status = "adopted"
+date = 2026-12-08
+idea = "Group neighbouring samples unless their heights differ by more than 0.9 m. Terrain without a jump stays in one piece."
+criterion = "Adopt if the error away from the cliff drops and the hills stay the same."
+finding = "Same gain on the cliffs, and the hills are whole again."
+media = [{ file = "research/media/{condition}-split-jumps.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "combined"
+from = ["gp-two-scales", "split-jumps"]
+adds = ["Split at jumps"]
+status = "adopted"
+date = 2026-12-09
+idea = "Bring both lines together. The split removes the reason why learned scales hurt on the cliffs."
+criterion = "Adopt if the hills keep the gain of the separate scales and the cliffs the gain of the split."
+finding = "Better than either line alone. Away from the cliff the error is a fifth of what separate scales reach without the split, and the hills keep their gain."
+media = [{ file = "research/media/{condition}-combined.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "combined-rough"
+from = ["combined", "gp-rough"]
+adds = ["Rougher kernel"]
+status = "rejected"
+date = 2026-12-10
+idea = "Try the rougher kernel again, now that no surface crosses the jump."
+criterion = "Adopt if either condition improves and neither gets worse."
+finding = "No gain anywhere, and slightly worse away from the cliff."
+media = [{ file = "research/media/{condition}-combined-rough.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "smooth-border"
+from = ["combined"]
+adds = ["Smooth border"]
+status = "adopted"
+date = 2026-12-11
+idea = "Draw the border between two groups with a Gaussian process instead of giving each point the group of its nearest sample."
+criterion = "Adopt if the error over the whole cliff map drops and nothing gets worse."
+finding = "The error over the cliff map drops in four of five sets of samples and never rises. What is left still sits along the edge."
+media = [{ file = "research/media/{condition}-smooth-border.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "one-scale"
+from = ["smooth-border"]
+adds = ["Learned length scale"]
+removes = ["Separate scales for x and y"]
+status = "control"
+date = 2026-12-12
+idea = "The version in use with a single learned scale, to measure what separate scales contribute."
+finding = "Worse under both conditions, mostly on the hills. The separate scales are worth keeping."
+media = [{ file = "research/media/{condition}-one-scale.png", label = "Rebuilt map" }]
+
+[[versions]]
+id = "edge-samples"
+from = ["smooth-border"]
+adds = ["Samples along the edge"]
+status = "planned"
+date = 2026-12-14
+idea = "Spend the last 30 of the 150 samples where two groups meet, since the remaining error sits there."
+criterion = "Adopt if the error over the whole cliff map falls below 0.20 m and the hills stay the same."
+
+[[references]]
+id = "true-regions"
+label = "Known cliff line"
+about = "Two scales and a split, but told on which side of the cliff each point lies. It shows how much a better border could still gain."
+
+[[comparisons]]
+label = "Smooth border"
+with = "smooth-border"
+without = "combined"
+
+[[comparisons]]
+label = "Separate scales for x and y"
+with = "smooth-border"
+without = "one-scale"
+
+[[comparisons]]
+label = "Splitting at jumps"
+with = "combined"
+without = "gp-two-scales"
+
+[[sweeps]]
+id = "samples"
+label = "Number of samples"
+axis = "Samples"
+values = [50, 100, 150, 300]
+run = "{run}-n{value}"
+versions = ["nearest", "gp-two-scales", "smooth-border"]

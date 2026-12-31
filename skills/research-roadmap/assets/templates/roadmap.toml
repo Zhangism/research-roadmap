@@ -1,0 +1,30 @@
+# The method and how it got here. Edited by hand; `roadmap.py build` checks it and writes the digest and the page.
+# Every field is described in the skill's references/records.md.
+
+title = "PROJECT_TITLE"
+question = ""               # the research question in one sentence
+language = "PAGE_LANGUAGE"
+baseline = "baseline"       # changes are measured against this version
+current = "baseline"        # the version in use, the only place that says so
+
+# Where one run leaves its numbers. {run} and {condition} are filled in; * matches repeats such as seeds.
+[readings]
+path = "outputs/{run}/{condition}/seed*/metrics.json"
+
+# Datasets, scenes or splits the method is judged on. Leave out if there is only one, and drop {condition} above.
+[[conditions]]
+id = "main"
+label = "Main dataset"
+
+[[metrics]]
+key = "error"
+label = "Error"
+better = "lower"
+digits = 3
+headline = true
+# noise = 0.01              # differences up to this size count as chance; needed if runs are not repeated
+
+[[versions]]
+id = "baseline"
+adds = ["Baseline"]
+idea = ""

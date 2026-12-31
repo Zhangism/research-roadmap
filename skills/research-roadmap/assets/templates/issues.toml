@@ -1,0 +1,14 @@
+# Problems found in the method, the data or the evaluation. Resolved ones stay, with the fix.
+#
+# [[issues]]
+# id = "short-name"
+# title = "What is wrong, in a few words"
+# state = "open"            # open, queued or investigating
+# symptom = "What was observed."
+# guess = "The most likely cause, marked as a guess."
+# next = "The one next step."
+# versions = ["baseline"]
+# found = 2026-01-31
+# # when solved:
+# resolved = 2026-02-03
+# fix = "What solved it."

@@ -1,0 +1,25 @@
+# Decisions, findings and standing permissions, with dates. Nothing is rewritten: a new entry replaces an old one.
+#
+# [[decisions]]
+# id = "2026-01-31-splits"
+# date = 2026-01-31
+# question = "What needs deciding"          # an entry with a question and no decision waits for the researcher
+# versions = []                             # what waits for it
+# recommend = "What the agent suggests and why"
+# decision = "What was decided."
+# why = "The reason."
+# by = "user"                               # user or agent
+# quote = "The researcher's own words"
+# replaces = []
+#
+# [[findings]]
+# id = "2026-01-31-seed-spread"
+# date = 2026-01-31
+# text = "What was learned that is not a version of the method."
+# evidence = ["outputs/analysis/seed_spread.json"]
+#
+# [[permissions]]
+# what = "Run training jobs without asking for each one."
+# limits = "At most 4 hours each, one at a time."
+# date = 2026-01-31
+# until = 2026-02-14

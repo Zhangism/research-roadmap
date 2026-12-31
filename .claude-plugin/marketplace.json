@@ -1,0 +1,12 @@
+{
+  "name": "research-roadmap",
+  "owner": { "name": "Jinghan Zhang" },
+  "description": "One plugin that keeps track of a research project and its method roadmap.",
+  "plugins": [
+    {
+      "name": "research-roadmap",
+      "source": "./",
+      "description": "Keeps track of a research project in its own repository and builds a one-page roadmap of the method."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+examples/**/research/roadmap.html linguist-generated
+examples/**/research/readings.json linguist-generated
