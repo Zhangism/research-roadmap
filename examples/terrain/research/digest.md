@@ -1,6 +1,6 @@
 # Terrain from sparse samples
 
-Updated 2026-12-31 14:36 UTC. Last entry 2026-12-14.
+Updated 2026-12-31 15:51 UTC. Last entry 2026-12-14.
 
 **Question** How well can a height map be rebuilt from 150 noisy point samples, with and without a cliff?
 

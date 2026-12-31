@@ -44,6 +44,7 @@ function h(tag, props, ...children) {
   node.append(...children.flat(3).filter(c => c != null && c !== false && c !== ""));
   return node;
 }
+const down = () => h("i.down", { "aria-hidden": true });   // drawn, because fonts show a triangle in very different sizes
 const svg = (tag, props, text) => {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
@@ -71,20 +72,21 @@ function valueText(c, m) {
 const changeText = (d, m, tag = "small") => d && h(`${tag}.${tone(d)}`, d.verdict === "unclear" ? { title: t("unclear") } : null, `${d.verdict === "unclear" ? "≈ " : ""}${signed(d.change, m)}`);
 
 /* The reading of a version as chosen in the controls: measured, or as a change from another version. */
-function reading(v, m) {
+function reading(v, m, brief = false) {
   const c = cell(v.id, m.key), d = view.versus && v.id !== view.versus && compare(v.id, view.versus, m);
   if (d) return changeText(d, m, "span");
   if (c) return valueText(c, m);
   const partial = ids.filter(id => raw(v.id, m.key, id));
-  return h("span.none", { title: partial.length ? t("only", { names: partial.map(labelOf).join(", ") }) : null }, v.progress ? t(v.progress[1] ? "progress" : "progressSome", { done: v.progress[0], total: v.progress[1] })
+  const progress = v.progress && t(v.progress[1] ? "progress" : "progressSome", { done: v.progress[0], total: v.progress[1] });
+  return h("span.none", { title: progress ?? (partial.length ? t("only", { names: partial.map(labelOf).join(t("and")) }) : null) }, v.progress ? (brief && v.progress[1] ? t("partial", { n: v.progress[0], total: v.progress[1] }) : progress)
     : partial.length ? t("partial", { n: partial.length, total: ids.length }) : t("noReading"));
 }
 
 /* ---- pictures ---- */
 const show = (m, name) => m.video ? h("video", { src: m.src, controls: true, muted: true, playsinline: true }) : h("img", { src: m.src, alt: `${m.label} ${name}`.trim(), loading: "lazy" });
-function picture(m, v) {
+function picture(m, v, named) {   // `named` where pictures of several versions stand together
   const spoiled = m.condition && headline.every(x => raw(v.id, x.key, m.condition)?.x != null);
-  return h("figure", null, show(m, v.name), h("figcaption", null, [m.label, labelOf(m.condition), spoiled && t("void")].filter(Boolean).join(", ")));
+  return h("figure", null, show(m, v.name), h("figcaption", null, [named && v.name, m.label, labelOf(m.condition), spoiled && t("void")].filter(Boolean).join(t("comma"))));
 }
 
 /* ---- top ---- */
@@ -132,7 +134,7 @@ function results() {
 }
 
 /* ---- route: a map from the start on the left to the version in use, one horizontal track per line of work ---- */
-const NODE = { w: 176, h: 76, dx: 226, dy: 88, pad: 16 };
+const NODE = { w: 176, h: 80, dx: 226, dy: 92, pad: 16 };
 const spot = ([column, lane]) => [NODE.pad + column * NODE.dx, NODE.pad + lane * NODE.dy];
 let zoom = null, centre = null, fitPaper = () => {};
 
@@ -172,10 +174,10 @@ function route() {
   };
   const node = v => {
     const [x, y] = spot(v.at), lost = losses(v, m), state = v.provisional ? `${t(v.state)}, ${t("provisional")}` : t(v.state);
-    const text = [state, v.parents.length && `${t("from")} ${v.parents.map(nameOf).join(", ")}`].filter(Boolean).join(". ");
+    const text = [state, v.parents.length && `${t("from")} ${v.parents.map(nameOf).join(t("and"))}`].filter(Boolean).join(". ");
     return h(`button.node.${v.state}${main.includes(v.id) ? ".path" : ""}${v.provisional ? ".provisional" : ""}`, { type: "button", "data-id": v.id, title: [v.name, v.provisional && `${t("provisional")}: ${v.provisional}`, v.finding ?? v.idea].filter(Boolean).join("\n"), style: { left: `${x}px`, top: `${y}px`, width: `${NODE.w}px`, height: `${NODE.h}px` },
       onclick: () => dragged || showPanel(v.id), onmouseenter: () => light(v.id), onmouseleave: () => light(), onfocus: e => e.target.matches(":focus-visible") && light(v.id), onblur: () => light() },
-      h("b", null, v.name), h("span", null, h("span.state", { "aria-label": text }, state), h("span.num", null, lost.length > 0 && h("span.bad", { title: t("worseOn", { names: lost.map(labelOf).join(", ") }) }, "▾ "), reading(v, m))));
+      h("b", null, v.name), h("span", null, h("span.state", { "aria-label": text }, state), h("span.num", null, lost.length > 0 && h("span.bad", { title: t("worseOn", { names: lost.map(labelOf).join(t("and")) }) }, down()), reading(v, m, true))));
   };
   const stage = h(".stage", null, layer, [...D.versions].sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1]).map(node)), box = h(".map", { role: "group", "aria-label": t("route") }, h(".frame", null, stage));
   const resize = (value, x) => {
@@ -211,7 +213,7 @@ function route() {
   return h("section", { id: "route" }, heading("route", h(".tools", null, button(t("toCurrent"), t("current"), () => resize(normal(), current)), button(t("whole"), t("whole"), () => resize(fit(), width / 2)),
     button(t("smaller"), "−", () => resize(zoom / 1.2)), button(t("larger"), "+", () => resize(zoom * 1.2)))),
     h("p.hint", null, t("routeHint")), box, h(".legend", { "aria-hidden": true }, states.map(s => h("span", null, h(`i.swatch.${s}`), t(s))),
-      D.versions.some(v => losses(v, m).length) && h("span", null, h("span.bad", null, "▾ "), t("worseShort"))));
+      D.versions.some(v => losses(v, m).length) && h("span", null, h("span.bad", null, down()), t("worseShort"))));
 }
 
 /* ---- all versions as a table ---- */
@@ -219,7 +221,7 @@ function table() {
   const columns = D.metrics.filter(m => m.headline || m.key === view.metric), chosen = metrics.get(view.metric), sign = chosen.better === "lower" ? 1 : -1;
   const rank = v => { const c = cell(v.id, view.metric); return c?.n ? sign * c.mean : Infinity; }, states = [...new Set(D.versions.map(v => v.state))];
   const rows = view.show === "ranked" ? [...D.versions].sort((a, b) => rank(a) - rank(b)) : D.versions.filter(v => view.show === "all" || view.show === v.state || view.show === "main" && main.includes(v.id));
-  const lost = (v, m) => { const names = losses(v, m).map(labelOf).join(", "); return names && h("small.bad", null, `▾ ${t("worseOn", { names })}`); };
+  const lost = (v, m) => { const names = losses(v, m).map(labelOf).join(t("and")); return names && h("small.bad", null, down(), t("worseOn", { names })); };
   const row = v => h(`tr.${v.state}`, { onclick: () => getSelection().isCollapsed && showPanel(v.id) },
     h("td", null, h("button.link.name", { type: "button", onclick: e => { e.stopPropagation(); showPanel(v.id); } }, v.name), h("span.tag", null, t(v.state), v.provisional && `, ${t("provisional")}`), (v.finding || v.idea) && h("p", null, v.finding || v.idea)),
     columns.map(m => h("td", { class: m.key === view.metric ? "pick" : "m" }, reading(v, m), lost(v, m))));
@@ -233,8 +235,8 @@ function sideBySide() {
   const [a, b] = [entries.get(view.a), entries.get(view.b)], options = [...entries.values()].map(e => [e.id, fullName(e)]), where = each(view.condition);
   const media = e => (e.media ?? []).filter(m => !m.condition || where.includes(m.condition));
   const slots = [...new Map([...media(a), ...media(b)].map(m => [`${m.label}|${m.condition}`, m])).values()];
-  const shot = (e, s) => { const m = media(e).find(x => x.label === s.label && x.condition === s.condition); return m ? picture(m, e) : h("figure", null, h("span.none", null, "–")); };
-  const row = (m, c, first) => (raw(a.id, m.key, c) || raw(b.id, m.key, c)) && h("tr", null, h("td", null, first && m.label, labelOf(c) && h("small", null, labelOf(c))),
+  const shot = (e, s) => { const m = media(e).find(x => x.label === s.label && x.condition === s.condition); return m ? picture(m, e, true) : h("figure", null, h("span.none", null, "–")); };
+  const row = (m, c, first) => (raw(a.id, m.key, c) || raw(b.id, m.key, c)) && h("tr", null, h("td", null, first && [m.label, " ", h("span.mute", null, unitRow(m).textContent)], labelOf(c) && h("small", null, labelOf(c))),
     h("td", null, valueText(cell(a.id, m.key, c), m)), h("td", null, valueText(cell(b.id, m.key, c), m)), h("td", null, changeText(compare(b.id, a.id, m, c), m)));
   const table = list => h(".scroll", null, h("table", null, h("thead", null, h("tr", null, h("th"), h("th", null, a.name), h("th", null, b.name), h("th", null, t("change")))), h("tbody", null, list.map(m => where.map((c, i) => row(m, c, i === 0))))));
   return h("section", { id: "compare" }, heading("compare"),
@@ -328,7 +330,7 @@ function log() {
     list.length > 8 && h("details", null, h("summary", null, t("older")), h("ul.log", null, list.slice(8).map(item))));
 }
 function definitions() {
-  const about = [...D.metrics.map(m => [m.label, [t(m.better), m.about]]), ...D.conditions.map(c => [c.label, [c.about]]), ...D.references.map(r => [r.name, [r.about]]), ...D.voids.map(v => [t("void"), [t("voidReason", v)]]), ["≈", [t("unclear")]], ids.length > 1 && ["▾", [t("worseNote")]]].filter(Boolean);
+  const about = [...D.metrics.map(m => [m.label, [t(m.better), m.about]]), ...D.conditions.map(c => [c.label, [c.about]]), ...D.references.map(r => [r.name, [r.about]]), ...D.voids.map(v => [t("void"), [t("voidReason", v)]]), ["≈", [t("unclear")]], ids.length > 1 && [h("span.bad", null, down()), [t("worseNote")]]].filter(Boolean);
   return h("section", { id: "definitions" }, h("details", null, h("summary", null, h("b", null, t("definitions"))),
     h("dl.facts", null, about.filter(([name, text]) => name && text.some(Boolean)).map(([name, text]) => [h("dt", null, name), h("dd", null, text.filter(Boolean).join(". "))]))));
 }
@@ -343,7 +345,7 @@ function showPanel(id) {
   const linked = D.issues.filter(i => i.versions?.includes(id)), notes = D.log.filter(e => e.versions?.includes(id) && !e.replacedBy);
   const title = h("h2", { id: "panel-title", tabindex: -1 }, v.name), { start, added, removed } = v.recipe ?? {};
   panel.replaceChildren(h(".inside", null,
-    h("header", null, h("div", null, title, h("p.mute", null, [t(isVersion ? v.state : "reference"), v.date].filter(Boolean).join(", "))), h("button.close", { type: "button", "aria-label": t("close"), onclick: () => panel.close() }, "×")),
+    h("header", null, h("div", null, title, h("p.mute", null, [t(isVersion ? v.state : "reference"), v.date].filter(Boolean).join(t("comma")))), h("button.close", { type: "button", "aria-label": t("close"), onclick: () => panel.close() }, "×")),
     facts([["idea", v.idea || v.about], ["criterion", v.criterion], ["finding", v.finding], ["note", v.note]]),
     v.provisional && h("p.old", null, `${t("provisional")}: ${v.provisional}`),
     voids.map(x => h("p.old", null, t("voidReason", x))),

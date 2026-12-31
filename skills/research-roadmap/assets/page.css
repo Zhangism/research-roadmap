@@ -23,6 +23,7 @@ button,select{font:inherit;color:inherit}
 .mute{color:var(--mute)}
 .num{font-variant-numeric:tabular-nums}
 .good{color:var(--good)}.bad{color:var(--bad)}
+i.down.down{display:inline-block;width:.68em;height:.55em;border:0;border-radius:0;margin-right:.35em;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%);print-color-adjust:exact}
 .none{color:var(--mute);white-space:normal}
 .old{font-size:14px;color:var(--bad)}
 .head{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
@@ -93,9 +94,9 @@ marker .tip{fill:var(--mute)}
 .lit .wire:not(.on){opacity:.22}
 .lit .wire.on{stroke:var(--route);marker-end:url(#tip-main)}
 .lit .node:not(.on){opacity:.4}
-.node{position:absolute;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:8px 11px 7px;text-align:left;cursor:pointer;border:1.5px solid var(--mute);border-radius:10px;background:var(--ground);line-height:1.3;transition:opacity .15s}
-.node b{font-size:clamp(14.5px,9.5px/var(--z),27px);font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-.node>span{display:flex;gap:8px;justify-content:space-between;font-size:13px;white-space:nowrap}
+.node{position:absolute;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:7px 11px 6px;text-align:left;cursor:pointer;border:1.5px solid var(--mute);border-radius:10px;background:var(--ground);line-height:1.22;transition:opacity .15s}
+.node b{font-size:clamp(14.5px,9.7px/var(--z),27px);font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.node>span{display:flex;gap:8px;justify-content:space-between;font-size:clamp(13px,8.8px/var(--z),17px);white-space:nowrap}
 .node .state{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 .node .none{white-space:nowrap}
 .node:hover{border-color:var(--route)}
@@ -104,7 +105,7 @@ marker .tip{fill:var(--mute)}
 .node.current :is(.state,.none,.good,.bad,.mute){color:inherit}
 .node.adopted{border-color:var(--route)}
 .node.shelved,.swatch.shelved{border-color:var(--good)}
-.node.rejected{background:none;border-color:var(--line)}
+.node.rejected{background:none;border-color:color-mix(in oklab,var(--mute) 45%,var(--panel))}
 .node.rejected b{font-weight:500;color:var(--mute)}
 .node.control{border-radius:0;border-color:var(--ink)}
 .node.superseded{border-color:var(--mute);background:none}
@@ -116,7 +117,7 @@ marker .tip{fill:var(--mute)}
 .legend i.swatch{height:14px;width:22px;border-radius:4px}
 .swatch:is(.start,.adopted){border:2px solid var(--route)}
 .swatch.current{background:var(--route);border-color:var(--route)}
-.swatch.rejected{border-color:var(--line);background:var(--panel)}
+.swatch.rejected{border-color:color-mix(in oklab,var(--mute) 45%,var(--panel));background:var(--panel)}
 .legend i.swatch.control{border-radius:0;border-color:var(--ink)}
 .swatch.running{border:2px dashed var(--route)}
 .swatch.planned{border-style:dashed}

@@ -89,7 +89,9 @@
     "partial": "{n} of {total}",
     "worseOn": "worse on {names}",
     "worseNote": "clearly worse than the version it was built on, under at least one condition that the average hides",
-    "worseShort": "Worse under a condition"
+    "worseShort": "Worse under a condition",
+    "comma": ", ",
+    "and": ", "
   },
   "zh": {
     "current": "在用",
@@ -181,6 +183,8 @@
     "partial": "{n}/{total}",
     "worseOn": "{names}变差",
     "worseNote": "平均值看不出来，但至少在一个条件上明确不如它的父版本",
-    "worseShort": "在某个条件上变差"
+    "worseShort": "在某个条件上变差",
+    "comma": "，",
+    "and": "、"
   }
 }
