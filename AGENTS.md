@@ -23,4 +23,4 @@ This repository holds one skill, `skills/research-roadmap/`. It is not a researc
 - A new field or command needs a case that the existing ones cannot express. Remove one when nobody uses it.
 - Everything shown to the researcher is derived from the records and the result files. Nothing on the page is typed into the template.
 - After a change run `python -m unittest discover tests` and rebuild the example with `python ../../skills/research-roadmap/scripts/roadmap.py build` in `examples/terrain/`. For changes to the page, look at it on a wide and on a narrow screen, light and dark.
-- Keep both READMEs in step. The version number in `plugin.json` changes with every release, together with `CHANGELOG.md`.
+- Keep both READMEs in step, and renew the pictures in `docs/assets/` when the page looks different. The Chinese ones show the example with translated names. The version number in `plugin.json` changes with every release, together with `CHANGELOG.md`.

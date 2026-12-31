@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="466" viewBox="0 0 1320 466" role="img">
+<title>记录怎样流转</title><desc>实验写出结果文件。agent 维护三个文本文件，记录版本、问题和决定。脚本读取两边的内容，核对记录并比较数字，生成简报和页面。agent 下次开工先读简报，你在页面上看进展、做决定。你的决定再写回文本文件。</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#dfe1dc"/></pattern></defs>
+<rect width="1320" height="466" rx="15" fill="#fcfbf6"/><rect width="1320" height="466" rx="15" fill="url(#grid)"/>
+<path d="M46 47 L434 46 L433 159 L47 158Z" fill="#ffcf98"/>
+<path d="M39.43626484746612 38.88271735655841 Q234.0 40.603737892159415 426.63179611733614 40.114822413781404 Q427.5970667507378 96.0 426.58559655927905 152.02379434620613 Q234.0 150.14998263376793 39.78766618771964 150.62353735543877 Q38.7721390400316 96.0 39.75846140525604 41.045926798950525Z" stroke="#24364d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M54 33 L106 27 L108 44 L56 50Z" fill="#ffcf98" stroke="#24364d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M62 64 L88.54856235337958 63.667886757528414 L98 73 L98.1529198668867 110 L62.53725073094841 110Z" stroke="#24364d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M71 72 L98.092523538341 71.87601656958094 L107 81 L107.5715061267115 118 L70.4558992167413 118Z" stroke="#24364d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M80 80 L107.43016215085842 79.74753114359801 L116 89 L115.57310610002892 126 L79.54135068569404 126Z" stroke="#24364d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M86.80848182410193 100 L108 100.44257690276804" stroke="#c65b28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M86.68072637992394 109 L104 109.11424022912745" stroke="#c65b28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M87.13891346892619 118 L109 117.82135655981602" stroke="#c65b28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="134" y="92" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="25" fill="#24364d">你的结果文件</text>
+<text x="134" y="125" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="18.5" fill="#506378">JSON、JSONL、CSV、文本</text>
+<path d="M46 213 L434 212 L433 403 L47 402Z" fill="#bfd7ff"/>
+<path d="M40.152782290270586 204.60092471991464 Q234.0 204.23840467986494 427.05906788102186 206.5772799141817 Q427.7827769170082 301.0 427.40527094520576 396.27379796322447 Q234.0 395.8127375054831 39.35925438996378 396.942014340872 Q40.596983301188715 301.0 39.18110883431089 206.23815587282775Z" stroke="#24364d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M54 199 L106 193 L108 210 L56 216Z" fill="#bfd7ff" stroke="#24364d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M64 252.05039300762292 Q142.0 253.5005499822937 220 252.68833586831767" stroke="#bfd7ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.87"/>
+<path d="M65 254.57587552978038 Q142.0 253.96034969498515 224 250.23613155650992" stroke="#bfd7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8"/>
+<text x="64" y="250" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="26" fill="#24364d">三个文本文件</text>
+<circle cx="70" cy="285" r="4.4" fill="#315cb6"/>
+<text x="86" y="291" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="19.5" fill="#24364d">roadmap.toml</text>
+<text x="238" y="291" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="18.5" fill="#506378">版本与指标</text>
+<circle cx="70" cy="322" r="4.4" fill="#c65b28"/>
+<text x="86" y="328" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="19.5" fill="#24364d">issues.toml</text>
+<text x="238" y="328" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="18.5" fill="#506378">问题和解决办法</text>
+<circle cx="70" cy="359" r="4.4" fill="#00776a"/>
+<text x="86" y="365" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="19.5" fill="#24364d">record.toml</text>
+<text x="238" y="365" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="18.5" fill="#506378">决定与发现</text>
+<path d="M444 98 C494 98 508 150 554 170" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(556 171) rotate(24)">
+<path d="M-12 -7 Q-6 -3 0 0 L-11.5 6.5" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<path d="M444 300 C494 300 506 254 554 240" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(556 239) rotate(-20)">
+<path d="M-12 -7 Q-6 -3 0 0 L-11.5 6.5" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<path d="M578 119 L832 118 L831 315 L579 314Z" fill="#a2e3d3"/>
+<path d="M571.7379930297127 112.8228509746088 Q699.0 110.60793813864201 825.9646819215226 110.5254632225518 Q826.5046475696032 210.0 826.846626771881 308.2336830088876 Q699.0 309.50191124732356 571.403992041114 308.6249451720757 Q572.283109631315 210.0 572.255664653704 111.85985706016452Z" stroke="#24364d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M586 105 L638 99 L640 116 L588 122Z" fill="#a2e3d3" stroke="#24364d" stroke-width="1.6" stroke-linejoin="round"/>
+<g transform="translate(622 160) rotate(6)">
+<path d="M26.3 -2.1 L25.8 2.7 L18.6 6.0 L17.8 10.0 L20.5 16.2 L16.4 20.3 L8.9 17.6 L5.4 18.7 L2.1 26.2 L-2.9 25.6 L-5.9 19.6 L-9.9 17.6 L-16.4 20.6 L-19.7 17.0 L-17.9 9.4 L-19.3 6.3 L-25.3 2.2 L-26.3 -2.8 L-19.5 -5.8 L-17.5 -9.7 L-20.7 -16.6 L-16.7 -20.0 L-8.9 -17.4 L-5.8 -19.0 L-2.4 -26.4 L3.0 -25.5 L6.2 -18.8 L9.3 -17.8 L16.0 -20.0 L19.5 -17.1 L17.3 -9.9 L18.9 -6.4Z" stroke="#24364d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#a2e3d3"/>
+<circle r="7.5" fill="#fffefa" stroke="#24364d" stroke-width="2.4"/></g>
+<path d="M664 170.00046656380272 Q690.0 169.6050597291177 716 169.8043931040678" stroke="#a2e3d3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.87"/>
+<path d="M665 173.72721984406914 Q690.0 171.0510017733323 720 170.74866475474764" stroke="#a2e3d3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8"/>
+<text x="664" y="169" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="26" fill="#24364d">脚本</text>
+<path d="M598 212 L603 218 L613 204" stroke="#00776a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="626" y="219" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="19.5" fill="#24364d">读取数字</text>
+<path d="M598 244 L603 250 L613 236" stroke="#00776a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="626" y="251" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="19.5" fill="#24364d">核对记录</text>
+<path d="M598 276 L603 282 L613 268" stroke="#00776a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="626" y="283" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="19.5" fill="#24364d">比较重复实验</text>
+<path d="M842 172 C880 164 892 108 934 98" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(936 97) rotate(-14)">
+<path d="M-12 -7 Q-6 -3 0 0 L-11.5 6.5" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<path d="M842 246 C880 254 892 288 934 296" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(936 296) rotate(10)">
+<path d="M-12 -7 Q-6 -3 0 0 L-11.5 6.5" stroke="#24364d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<path d="M958 47 L1286 46 L1285 159 L959 158Z" fill="#ffde84"/>
+<path d="M952.3650207609231 38.87536155305885 Q1116.0 39.00903102622831 1279.5116465473718 39.5653230064905 Q1278.8685266922867 96.0 1281.1165981647507 153.57792870945508 Q1116.0 151.86395783663974 951.9482709005321 150.67483091697974 Q950.8065628502445 96.0 951.4964346823776 39.24722205349498Z" stroke="#24364d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M966 33 L1018 27 L1020 44 L968 50Z" fill="#ffde84" stroke="#24364d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M968 70 L1004 69 L1005 122 L967 123Z" stroke="#24364d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M975 81 L996 81.46039752937018" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M975 91 L992 90.526014054737" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M975 101 L997 100.33233400946335" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M975 111 L988 111.63137980202458" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1026" y="92" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="25" fill="#24364d">digest.md</text>
+<text x="1026" y="125" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="19" fill="#506378">agent 开工先读</text>
+<path d="M958 213 L1286 212 L1285 403 L959 402Z" fill="#bfd7ff"/>
+<path d="M952.0904236641348 204.8691281244771 Q1116.0 206.17268970352845 1278.4865359725509 206.0899502110026 Q1281.4355037281568 301.0 1281.162640096927 396.627829714905 Q1116.0 395.04446078891743 951.5734393336357 394.9345345105099 Q952.8158137252061 301.0 952.1042956719772 206.89297565228216Z" stroke="#24364d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M966 199 L1018 193 L1020 210 L968 216Z" fill="#bfd7ff" stroke="#24364d" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="966" y="250" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="600" text-anchor="start" font-size="25" fill="#24364d">roadmap.html</text>
+<text x="966" y="281" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="start" font-size="19" fill="#506378">你看进展，做决定</text>
+<path d="M1004 326 L1050 326 M1088 326 L1134 326 M1172 326 L1218 326" stroke="#315cb6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1004 326 C1026 326 1024 364 1050 364 M1088 364 C1116 364 1108 330 1134 328" stroke="#506378" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1172 326 C1192 326 1196 364 1218 364" stroke="#506378" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M966 316 L1003.7615309930669 315.61225834234443 L1004.436115745483 336.6788964708272 L966.4936803182453 336.4285100186999Z" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M1050 316 L1088.4456661206555 316.335822228526 L1087.6174352860442 336.0246942139409 L1049.7977875606969 335.3405722110379Z" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M1050 354 L1087.339111905591 353.69118595466864 L1087.662844108575 374.26953071838017 L1050.6391211068778 373.9261187488734Z" stroke="#00776a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M1134 316 L1172.6118296817867 316.683253281484 L1172.6370008838499 335.81049023950663 L1133.6086472521947 335.61758415742304Z" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M1218 316 L1255.575388628787 315.5861227085867 L1256.1736929564129 336.5604316730378 L1218.476609738191 335.97126279676615Z" stroke="#315cb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#315cb6"/>
+<path d="M1218 354 L1256.2141692599773 354.4195012427895 L1255.4186898810306 374.22481991028684 L1218.5736879925723 374.3952240377373Z" stroke="#506378" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa"/>
+<path d="M1112 412 C1100 440 1040 436 960 436 L300 436 C226 436 210 430 206 412" stroke="#c65b28" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="9 9"/>
+<g transform="translate(206 410) rotate(-98)">
+<path d="M-12 -7 Q-6 -3 0 0 L-11.5 6.5" stroke="#c65b28" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<rect x="546.0" y="418" width="228" height="30" fill="#fcfbf6"/>
+<text x="660" y="442" font-family="Inter, Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-weight="500" text-anchor="middle" font-size="19" fill="#c65b28">你的决定由 agent 写回</text>
+</svg>

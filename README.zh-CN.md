@@ -2,106 +2,101 @@
 
 [English](README.md) | 简体中文
 
-一个 agent skill，在科研项目自己的仓库里管理研究进展。它记录当前用的是哪一版方法，途中试过什么，为什么采用或放弃。数字从实验结果文件里读取，最后汇总成一个页面。
+[![测试](https://github.com/Zhangism/research-roadmap/actions/workflows/test.yml/badge.svg)](https://github.com/Zhangism/research-roadmap/actions/workflows/test.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3059cf)](#安装)
+[![许可证 MIT](https://img.shields.io/badge/license-MIT-3059cf)](LICENSE)
+
+用于管理科研项目进展的 agent skill。它记录当前用的是哪一版方法、试过哪些改动，以及采用或放弃的理由。数字从实验结果文件里读取，整个过程画在一页路线图上。隔一阵再回来，或者换一个 agent，都能接着做。记录是文本文件，放在项目自己的仓库里。
+
+[演进路线](#演进路线) · [结果](#结果) · [记录](#记录) · [示例项目](examples/terrain/)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/route-dark.png">
-  <img src="docs/assets/route-light.png" alt="示例项目的演进图，从左到右展开。粗线从起点通向在用版本，两条路线并行推进后在一个版本处交汇，不采用、有效未采用和计划中的尝试从当时所在的版本分出，每个版本标有误差。">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/route-dark.zh-CN.webp">
+  <img src="docs/assets/route-light.zh-CN.webp" alt="示例项目的演进路线，从左到右展开。粗线从起点通向在用版本，两条路线并行推进，最后合成一个版本。不采用、有效未采用和计划中的尝试从当时所在的版本分出，已有结果的版本标有误差。">
 </picture>
-
-图中是[示例项目](examples/terrain/)。克隆仓库后，用浏览器打开 `examples/terrain/research/roadmap.html` 就能试用页面。
 
 ## 安装
 
 | 使用环境 | 安装方式 |
 | --- | --- |
 | Claude Code | `/plugin install research-roadmap --marketplace Zhangism/research-roadmap` |
-| Codex 和其他读取 `.agents/skills` 的 agent | 把 `skills/research-roadmap/` 复制到 `~/.agents/skills/`，只给一个项目用就复制到项目里的 `.agents/skills/` |
+| Codex、Cursor 等其他 agent | `npx skills add Zhangism/research-roadmap` |
+| 手动安装 | 把 `skills/research-roadmap/` 复制到 agent 的 skill 目录，例如 `~/.agents/skills/` |
 
-脚本需要 Python 3.11 或更高版本，不依赖其他包。
+需要 Python 3.11 或更高版本，不依赖其他包。装好后 agent 没有识别到的话，新开一个会话即可。
 
-安装后打开你的科研项目，告诉 agent：
+然后打开你的科研项目，把下面这段话发给 agent。如果还没安装，它会先装好。
 
 ```text
-给这个项目建立 research roadmap。先看 README、笔记和实验结果目录，
-再问我还缺什么。
+给这个项目建立科研路线图。
+如果没有 research-roadmap 这个 skill，先从这里安装：
+https://github.com/Zhangism/research-roadmap
 ```
 
-## 工作方式
+agent 会先看 README、笔记和实验结果目录，再问缺少的信息，例如基线是哪一版、主要看哪些指标。已有的笔记和结果表可以直接整理成记录。页面有中文和英文两种界面。
 
-你和 agent 对话，agent 维护三个文本文件，其余内容由脚本根据它们和你的结果文件生成。
+想先看看页面，可以克隆仓库，用浏览器打开 `examples/terrain/research/roadmap.html`。示例内容是英文。
 
-| `research/` 里的文件 | 内容 | 由谁写 |
-| --- | --- | --- |
-| `roadmap.toml` | 方法的各个版本、指标和条件 | agent 或你 |
-| `issues.toml` | 问题的现象、猜测、下一步和解决办法 | agent 或你 |
-| `record.toml` | 决定、发现和长期授权 | agent 或你 |
-| `readings.json` | 全部数字，以及各自读自哪个文件 | 脚本 |
-| `digest.md` | 几 KB 的简报，agent 在新会话里先读它 | 脚本 |
-| `roadmap.html` | 页面 | 脚本 |
+## 常用请求
 
-记录一个版本只要几行：
-
-```toml
-[[versions]]
-id = "combined"
-from = ["gp-two-scales", "split-jumps"]
-adds = ["按跳变分块"]
-status = "adopted"
-idea = "把两条路线合在一起。分块以后，学习尺度在断崖上变差的原因就不存在了。"
-criterion = "丘陵保住分开尺度的收益，断崖保住分块的收益，就采用。"
-finding = "比两条路线单独用都好。"
-```
-
-- **数字靠读取，不靠手填。** 只需说明一次结果文件在哪里，支持 JSON、JSONL、CSV 和一行一个 `名称: 数值` 的文本。删掉运行目录后数字仍然保留，结果文件变了会提示。
-- **偶然不算进步。** 差异经得起重复实验的检验才算数，种子相同时逐个种子比较。也可以自己设定噪声大小，超过它才算。
-- **下判断要写理由。** 采用或放弃一个版本却没写发现，脚本会报错。它还会列出跑完了却没人判断的结果，以及没有明确收益或让某项变差却被采用的改动。
-- **错误不会被抹掉。** 新决定写明取代哪一条旧决定。作废的结果划掉并退出全部比较，依据它作出的判断会重新列出来。
-- **由你决定。** 需要你拿主意的研究问题排在页面最上方，附带建议。记录上的琐事由 agent 自己处理。
-
-## 页面
-
-`roadmap.html` 是单个文件，不需要服务器，也不加载外部资源。手机、深色和浅色模式都能用，界面有中文和英文。
-
-- **结果。** 在用版本处在基线和参照（例如理论上限）之间的什么位置。
-- **演进路线。** 从起点到在用版本的横向演进图。每条路线各占一条轨道，几条路线合成一个版本时在它那里交汇，自动排版。
-- **全部版本。** 带发现和读数的表格，可以筛选和排名。
-- **并排对比。** 任选两个版本，连同它们的图片或视频。
-- **各部分的贡献与参数扫描。** 每个部分带来多少，结果随某个量怎样变化。
-- **问题、决定与发现。** 没解决的排在前面。
-
-没有数据的部分不显示。
-
-## 给 agent 的规则
-
-skill 里另有几份简短的规则，agent 只在请求需要时读取。
-
-| 规则 | 内容 |
+| 你的请求 | agent 做什么 |
 | --- | --- |
-| [建立项目](skills/research-roadmap/references/setup.md) | 新建项目，或接手已有的笔记 |
-| [记录](skills/research-roadmap/references/records.md) | 什么时候写什么，以及全部字段 |
-| [实验](skills/research-roadmap/references/experiments.md) | 判据、公平比较和结论的分寸 |
-| [无人值守](skills/research-roadmap/references/unattended.md) | 授权、限额、续接和交接 |
-| [审查](skills/research-roadmap/references/review.md) | 另找审阅者，设法推翻结论 |
+| “现在进展到哪了？过拟合试过哪些办法？” | 根据记录回答，不改动任何内容 |
+| “换了损失函数的那组实验跑完了。” | 读取数字，对照事先定好的标准，记下是否采用和理由 |
+| “下一步试什么？” | 建议一个实验，并写明结果达到什么程度就采用 |
+| “验证集划分有问题。” | 把受影响的结果标为作废，复查依据它们得出的结论 |
+| “今晚接着跑。” | 在你授权的范围内工作，留下总结 |
+| “这个结论站得住吗？” | 另找一个 agent，设法推翻它 |
 
-规则可以在你自己的副本里改。哪些适合调整，见[建立项目](skills/research-roadmap/references/setup.md#what-can-be-adapted)。
+skill 里有五份简短的规则：[建立项目](skills/research-roadmap/references/setup.md)、[记录](skills/research-roadmap/references/records.md)、[实验](skills/research-roadmap/references/experiments.md)、[无人值守](skills/research-roadmap/references/unattended.md)和[审查](skills/research-roadmap/references/review.md)，agent 只读当前请求需要的部分。规则原文是英文，可以按项目的习惯改，“建立项目”里写了[哪些适合调整](skills/research-roadmap/references/setup.md#what-can-be-adapted)。
 
-## 适用范围
+## 演进路线
 
-- 它不启动实验，也不记录训练过程。训练脚本和实验跟踪工具照常使用。
-- 它判断不了结果对不对。数字能追溯到文件，数据集本身仍可能有错。
-- 它面向单个项目和小团队，没有账号，多人协作只靠 Git。
+上图来自[示例项目](examples/terrain/)，任务是用少量高度采样重建地形。框里的数字是平均误差，单位是米，越低越好。
 
-跨项目的论文、笔记和研究问题，可以用 [Research Desk](https://github.com/Zhangism/research-desk)。
+- **方法版本。** 图上每一步是对方法的一处改动。在页面上点开，可以看到想法、采用标准、发现和各项数字。
+- **并行路线。** 同时推进的几条路线各占一行，合成一个版本时连到一起。排版自动完成。
+- **判断理由。** agent 先写下采用标准，再看结果。采用或放弃一个版本却没写理由，脚本会报错。
+- **没采用的尝试。** 不采用的版本留在图上并附理由，免得以后重复试。有效但暂时没用上的单独标出，以后可以再试。
 
-## 开发
+## 结果
 
-```bash
-python -m unittest discover tests
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/compare-dark.zh-CN.webp">
+  <img src="docs/assets/compare-light.zh-CN.webp" alt="两个版本并排对比。起点版本重建的地形碎成小块，在用版本的地形平滑，崖线清晰。下方是两个版本在丘陵和断崖上的误差以及变化。">
+</picture>
 
-代码结构见 [AGENTS.md](AGENTS.md)，各版本的变化见[更新记录](CHANGELOG.md)。
+- **数字来源。** 只需告诉 agent 一次结果文件存在哪里。脚本读取 JSON、JSONL、CSV、TSV，以及 `.txt` 和 `.log` 里一行一个的 `名称: 数值`。读过的数字在删掉实验目录后仍然保留，重跑后换成新的。
+- **确认差异。** 做了重复实验时，重复之间一致的差异才算数，随机种子相同的两两比较。也可以自己设一个波动范围，超出的才算。
+- **分数据集检查。** 只要在某个数据集上明确变差，图上就会标出三角，平均值变好也一样。
+- **版本对比。** 任选两个版本，连同图片或视频并排看。还可以看方法的每个部分贡献多大，以及结果怎样随某个参数变化。
+
+## 记录
+
+![实验写出结果文件，agent 维护三个文本文件，记录版本、问题和决定。脚本读取两边的内容，核对记录并比较重复实验，生成 digest.md 和 roadmap.html。agent 下次开工先读 digest.md，你在页面上看进展、做决定，你的决定再由 agent 写回文本文件。](docs/assets/records.zh-CN.svg)
+
+- **文本文件。** agent 维护 `roadmap.toml`、`issues.toml` 和 `record.toml`，你也可以直接改。写法可以参考[示例项目](examples/terrain/research/)。
+- **生成的文件。** 脚本生成 `digest.md`、`roadmap.html` 和 `readings.json`。它们也要提交到仓库，因为 `readings.json` 存着已删除实验的数字。
+- **交接。** `digest.md` 用几页写明当前状态，换一个会话或换一个 agent，读完就能接着做。
+- **更正。** 作废的结果会划掉，不再参与比较。依据它们判断的版本会列出来，逐个复查完为止。新决定写明取代哪一条旧决定。
+- **由你决定。** 需要你决定的研究问题列在页面靠前的位置，附带建议。日常记录由 agent 维护。
+
+## 与其他工具配合
+
+训练脚本和实验跟踪工具照常使用。这个 skill 根据它们写出的结果文件工作，你要求时 agent 才会启动实验。
+
+论文、笔记和研究问题可以用 [Research Desk](https://github.com/Zhangism/research-desk) 管理。两个 skill 都能单独使用。
+
+## 参与贡献
+
+欢迎在 [issues](https://github.com/Zhangism/research-roadmap/issues) 里反馈问题和想法。想改代码的人和 agent 可以先读 [AGENTS.md](AGENTS.md)。测试用 `python -m unittest discover tests` 运行，各版本的变化见[更新记录](CHANGELOG.md)。
+
+## 免责声明
+
+这个 skill 只把重复实验证实的差异算作进步。按这个标准，它自己有没有用还不好说。样本只有作者一个人，没有对照组，也没法换个随机种子把科研生涯重来一遍。
+
+如果路线图最后通向一个漂亮的结果，功劳归你。如果一路都是“不采用”，至少排得很整齐。
 
 ## 许可证
 
-[MIT](LICENSE)
+[MIT](LICENSE)。个人使用和商用均免费。
